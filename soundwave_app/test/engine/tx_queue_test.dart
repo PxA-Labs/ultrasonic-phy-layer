@@ -64,8 +64,8 @@ void main() {
     });
 
     test('enqueue reports a failed text send to the caller', () async {
-      final queue = TxQueue(
-          txEngine: _FailingTx(native: mockNative, audio: mockAudio));
+      final queue =
+          TxQueue(txEngine: _FailingTx(native: mockNative, audio: mockAudio));
       await expectLater(queue.enqueue('lost'), throwsA(isA<StateError>()));
     });
   });
