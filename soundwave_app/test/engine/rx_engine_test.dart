@@ -176,7 +176,9 @@ void main() {
     test('stop during a slow capture start leaves capture off', () async {
       final audio = _SlowStartAudio();
       final rx = RxEngine(
-          native: mockNative, audio: audio, configMap: config,
+          native: mockNative,
+          audio: audio,
+          configMap: config,
           useIsolates: false);
       rx.startListening();
       rx.stopListening();
@@ -189,7 +191,9 @@ void main() {
     test('stop + restart during a slow start subscribes once', () async {
       final audio = _SlowStartAudio();
       final rx = RxEngine(
-          native: mockNative, audio: audio, configMap: config,
+          native: mockNative,
+          audio: audio,
+          configMap: config,
           useIsolates: false);
       rx.startListening();
       rx.stopListening();
@@ -204,7 +208,9 @@ void main() {
     test('a failed capture start stops listening and reports it', () async {
       final audio = _FailingStartAudio();
       final rx = RxEngine(
-          native: mockNative, audio: audio, configMap: config,
+          native: mockNative,
+          audio: audio,
+          configMap: config,
           useIsolates: false);
       Object? error;
       rx.startListening().listen((_) {}, onError: (Object e) => error = e);
