@@ -213,6 +213,7 @@ All notable changes to this project will be documented in this file.
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
 
 ### Features
 
@@ -270,6 +271,7 @@ All notable changes to this project will be documented in this file.
 ### Performance
 
 - **sync:** FFT overlap-save correlation for CSS sync; replay fuzz regressions in CTest (#28)
+- **sync:** Slide the Schmidl-Cox sums instead of re-summing each offset
 
 ### Refactoring
 
