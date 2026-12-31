@@ -524,7 +524,9 @@ class AppState extends ChangeNotifier {
         _lastSnr = msg.snr;
         addDecodedMessage(msg);
       }, onError: (err) {
-        print('RX stream error: $err');
+        // Capture failed to start (e.g. mic permission denied).
+        _transferError = 'Could not start listening: $err';
+        if (_isListening) toggleListening();
       });
     }
     notifyListeners();
