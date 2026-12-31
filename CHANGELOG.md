@@ -102,6 +102,7 @@ All notable changes to this project will be documented in this file.
 - **fec:** Make the CRC and GF(256) tables precomputed constants
 - **audio:** Drain the whole native capture backlog on each poll
 - **export:** Decode file transfers in imported recordings
+- **rx:** Handle stop and failure during a pending capture start
 
 ### Build
 
@@ -218,6 +219,7 @@ All notable changes to this project will be documented in this file.
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
 
 ### Features
 
@@ -296,6 +298,7 @@ All notable changes to this project will be documented in this file.
 - Format rx_stream_start_test
 - Format tx_engine_test
 - Format link_engines_test
+- Dart format
 
 ### Testing
 
