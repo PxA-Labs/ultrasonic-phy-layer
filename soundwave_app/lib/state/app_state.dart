@@ -551,6 +551,8 @@ class AppState extends ChangeNotifier {
   Future<void> sendCurrentMessage() async {
     if (_txMessage.isEmpty) return;
     if (_rejectUnsendableConfig()) return;
+    // ARQ needs the receiver's ACKs, which are only heard while listening.
+    if (_arqEnabled && !_isListening) toggleListening();
     _isTransmitting = true;
     _metrics = _metrics.copyWith(connectionState: ModemLinkState.transmitting);
     _startThroughputTimer();
@@ -625,6 +627,8 @@ class AppState extends ChangeNotifier {
 
   Future<void> sendPresetMessage(String text) async {
     if (_rejectUnsendableConfig()) return;
+    // ARQ needs the receiver's ACKs, which are only heard while listening.
+    if (_arqEnabled && !_isListening) toggleListening();
     _isTransmitting = true;
     _metrics = _metrics.copyWith(connectionState: ModemLinkState.transmitting);
     _startThroughputTimer();
