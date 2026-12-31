@@ -6,6 +6,8 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 # Helper: create a C test executable and register it
 function(sw_add_test TEST_NAME TEST_SOURCE)
     add_executable(${TEST_NAME} ${TEST_SOURCE})
+    # Tests check with assert(): keep it on in Release builds (CI uses them).
+    target_compile_options(${TEST_NAME} PRIVATE $<IF:$<C_COMPILER_ID:MSVC>,/UNDEBUG,-UNDEBUG>)
     target_link_libraries(${TEST_NAME} PRIVATE soundwave kiss_fft miniaudio)
     if(NOT WIN32)
         target_link_libraries(${TEST_NAME} PRIVATE m)
