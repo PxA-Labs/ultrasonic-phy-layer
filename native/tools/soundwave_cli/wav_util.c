@@ -102,7 +102,8 @@ int wav_read_mono(const char* filename, float** out_samples, size_t* out_num_sam
     while (fread(chunk_id, 1, 4, f) == 4 && fread(&chunk_sz, 4, 1, f) == 1) {
         if (memcmp(chunk_id, "fmt ", 4) == 0) {
             found_fmt = 1;
-            if (fread(&audio_format, 2, 1, f) != 1 ||
+            if (chunk_sz < 16 ||
+                fread(&audio_format, 2, 1, f) != 1 ||
                 fread(&num_channels, 2, 1, f) != 1 ||
                 fread(&sample_rate, 4, 1, f) != 1 ||
                 fseek(f, 6, SEEK_CUR) != 0 || // skip byte_rate and block_align
@@ -110,9 +111,9 @@ int wav_read_mono(const char* filename, float** out_samples, size_t* out_num_sam
                 fclose(f);
                 return -1;
             }
-            // Skip any extra format chunk bytes
+            // Skip any extra format chunk bytes (plus RIFF's pad byte for odd sizes)
             if (chunk_sz > 16) {
-                if (fseek(f, chunk_sz - 16, SEEK_CUR) != 0) {
+                if (fseek(f, (long)(chunk_sz - 16 + (chunk_sz & 1)), SEEK_CUR) != 0) {
                     fclose(f);
                     return -1;
                 }
@@ -122,15 +123,25 @@ int wav_read_mono(const char* filename, float** out_samples, size_t* out_num_sam
             data_sz = chunk_sz;
             break; // Data chunk found, stop scanning
         } else {
-            // Skip unknown chunk
-            if (fseek(f, chunk_sz, SEEK_CUR) != 0) {
+            // Skip unknown chunk; RIFF pads odd-sized chunks with one byte
+            if (fseek(f, (long)chunk_sz + (long)(chunk_sz & 1), SEEK_CUR) != 0) {
                 fclose(f);
                 return -1;
             }
         }
     }
 
-    if (!found_fmt || !found_data) {
+    // Trust the file, not the header: a truncated file must not yield
+    // uninitialised samples or a huge allocation.
+    long data_pos = ftell(f);
+    if (data_pos >= 0 && fseek(f, 0, SEEK_END) == 0) {
+        long end = ftell(f);
+        if (end >= data_pos && (uint64_t)data_sz > (uint64_t)(end - data_pos))
+            data_sz = (uint32_t)(end - data_pos);
+        fseek(f, data_pos, SEEK_SET);
+    }
+
+    if (!found_fmt || !found_data || sample_rate == 0) {
         fclose(f);
         return -1;
     }
@@ -165,7 +176,8 @@ int wav_read_mono(const char* filename, float** out_samples, size_t* out_num_sam
         return -1;
     }
 
-    for (size_t i = 0; i < total_samples; i++) {
+    size_t i = 0;
+    for (; i < total_samples; i++) {
         float val = 0.0f;
         if (num_channels == 1) {
             if (audio_format == 1) { // PCM
@@ -225,8 +237,12 @@ int wav_read_mono(const char* filename, float** out_samples, size_t* out_num_sam
 
     fclose(f);
 
+    if (i == 0) {
+        free(samples);
+        return -1;
+    }
     *out_samples = samples;
-    *out_num_samples = total_samples;
+    *out_num_samples = i; // samples actually read
     *out_sample_rate = sample_rate;
 
     return 0;
