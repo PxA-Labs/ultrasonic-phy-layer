@@ -101,6 +101,7 @@ All notable changes to this project will be documented in this file.
 - **cli:** Grow the modulate buffer when the frame needs more samples
 - **fec:** Make the CRC and GF(256) tables precomputed constants
 - **audio:** Drain the whole native capture backlog on each poll
+- **export:** Decode file transfers in imported recordings
 
 ### Build
 
@@ -203,6 +204,7 @@ All notable changes to this project will be documented in this file.
 - **signal-chain:** OFDM transmit spectrum figures from test_ofdm_spectrum
 - **css:** Document SF chirp symbols, sync, SF range and computed rates
 - Update OFDM raw peaks and spectrum figures after padding whitening
+- Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
@@ -341,6 +343,7 @@ All notable changes to this project will be documented in this file.
 - Reference spectrum/EVM checks to the TX frame gain; fix test ordering
 - Reproduce first-frame playback drop and first-frame RX failures
 - **audio:** Avoid the Windows 'small' macro in the ring buffer test
+- **native:** Keep assert() active in Release test builds
 
 ### Merge
 
