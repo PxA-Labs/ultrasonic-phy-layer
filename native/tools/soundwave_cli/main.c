@@ -158,10 +158,16 @@ int main(int argc, char** argv) {
         }
         size_t sample_len = max_samples;
 
-        if (cfg.modulation == 0) {
-            ret = sw_css_modulate(frame, frame_len * 8, cfg, samples, &sample_len);
-        } else {
-            ret = sw_ofdm_modulate(frame, frame_len * 8, cfg, samples, &sample_len);
+        int (*modulate)(const uint8_t*, size_t, sw_config_t, float*, size_t*) =
+            cfg.modulation == 0 ? sw_css_modulate : sw_ofdm_modulate;
+        ret = modulate(frame, frame_len * 8, cfg, samples, &sample_len);
+        if (ret == SW_ERR_OVERFLOW) {
+            // Slow settings (low SF, narrow band) need more; sample_len says how much.
+            float* bigger = (float*)realloc(samples, sample_len * sizeof(float));
+            if (bigger) {
+                samples = bigger;
+                ret = modulate(frame, frame_len * 8, cfg, samples, &sample_len);
+            }
         }
 
         if (ret != SW_OK) {
