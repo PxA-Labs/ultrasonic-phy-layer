@@ -78,6 +78,7 @@ class RxEngine {
       StreamController<RxTransferProgress>.broadcast();
 
   StreamSubscription<Float64List>? _audioSubscription;
+  int _startGeneration = 0;
 
   /// Link-layer address of this device (shared with its TxEngine).
   final int nodeId;
@@ -191,7 +192,15 @@ class RxEngine {
     _agc.reset();
     _emitCurrentMetrics(ModemLinkState.listening);
 
+    // startCapture awaits the mic permission; a stop (or stop + restart)
+    // during that wait must not leave this start's capture running.
+    final start = ++_startGeneration;
     _audio.startCapture().then((_) {
+      if (start != _startGeneration) {
+        // Stale start: release capture unless a newer start is using it.
+        if (!_isListening) _audio.stopCapture();
+        return;
+      }
       _audioSubscription = _audio.audioStream.listen((chunk) async {
         if (!_isListening) return;
         // AGC normalises the level before detection/demodulation (#92).
@@ -205,6 +214,10 @@ class RxEngine {
       }, onError: (err) {
         debugPrint('RX Engine audio stream error: $err');
       });
+    }, onError: (Object err) {
+      if (start != _startGeneration) return;
+      stopListening();
+      _messageStreamController.addError(err);
     });
 
     return _messageStreamController.stream;
@@ -506,6 +519,7 @@ class RxEngine {
   void stopListening() {
     if (!_isListening) return;
     _isListening = false;
+    _startGeneration++;
     _pendingFrameSince = null;
     _audioSubscription?.cancel();
     _audioSubscription = null;
