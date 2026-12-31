@@ -557,11 +557,14 @@ class AppState extends ChangeNotifier {
     _metrics = _metrics.copyWith(connectionState: ModemLinkState.transmitting);
     _startThroughputTimer();
     notifyListeners();
+    // Cleared up front: the send now lasts until it is done (ARQ retries
+    // included), and text typed meanwhile must not be wiped.
+    final text = _txMessage;
+    _txMessage = '';
     try {
-      await _txQueue.enqueue(_txMessage);
-      _txMessage = '';
+      await _txQueue.enqueue(text);
     } catch (e) {
-      print('Failed to send message: $e');
+      _transferError = '$e';
     } finally {
       _isTransmitting = false;
       _metrics = _metrics.copyWith(
@@ -635,6 +638,8 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     try {
       await _txQueue.enqueue(text);
+    } catch (e) {
+      _transferError = '$e';
     } finally {
       _isTransmitting = false;
       _metrics = _metrics.copyWith(
