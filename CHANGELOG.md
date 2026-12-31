@@ -97,6 +97,7 @@ All notable changes to this project will be documented in this file.
 - **cli:** Stop trusting WAV header sizes and handle RIFF pad bytes
 - **arq:** Listen for ACKs when sending text with ARQ on
 - **sync:** Zero-pad the analytic-signal FFT to a fast length
+- **tx:** Stop playback when a transfer is cancelled
 
 ### Build
 
@@ -207,6 +208,7 @@ All notable changes to this project will be documented in this file.
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
 
 ### Features
 
@@ -264,6 +266,10 @@ All notable changes to this project will be documented in this file.
 ### Performance
 
 - **sync:** FFT overlap-save correlation for CSS sync; replay fuzz regressions in CTest (#28)
+
+### Refactoring
+
+- Delete code nothing calls
 
 ### Styling
 
