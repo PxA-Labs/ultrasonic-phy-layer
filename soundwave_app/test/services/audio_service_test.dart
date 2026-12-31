@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -169,6 +170,19 @@ void main() {
       audio.dispose();
     });
 
+    test('NativeAudioService drains the whole capture backlog per tick',
+        () async {
+      final native = _BacklogNative(10000);
+      final audio = NativeAudioService(const {}, native: native);
+      var received = 0;
+      final sub = audio.audioStream.listen((s) => received += s.length);
+      await audio.startCapture();
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      expect(received, 10000);
+      await sub.cancel();
+      audio.dispose();
+    });
+
     test('RecordAudioService plays a short first frame immediately', () async {
       final played = <Uint8List>[];
       final audio = RecordAudioService(playWav: (wav) async => played.add(wav));
@@ -198,4 +212,17 @@ void main() {
       expect(audio.isPlaying, isFalse);
     });
   });
+}
+
+/// Capture device holding [backlog] samples, as after a late timer tick.
+class _BacklogNative extends MockSoundwaveNative {
+  int backlog;
+  _BacklogNative(this.backlog);
+
+  @override
+  Float32List audioCaptureRead(Pointer<Void> handle, int count) {
+    final n = count < backlog ? count : backlog;
+    backlog -= n;
+    return Float32List(n);
+  }
 }
