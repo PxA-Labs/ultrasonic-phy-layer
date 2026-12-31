@@ -29,8 +29,6 @@ class TxQueue {
 
   TxQueue({required this.txEngine});
 
-  List<QueuedMessage> get queuedMessages => _queue.toList();
-
   Future<void> enqueue(String message, {DateTime? scheduledAt}) async {
     final msg = QueuedMessage(message, scheduledAt);
     msg.done.ignore(); // text errors are logged by the queue, as before
