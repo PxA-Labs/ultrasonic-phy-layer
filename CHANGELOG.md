@@ -94,6 +94,7 @@ All notable changes to this project will be documented in this file.
 - **tx:** Deliver the first frame; size frames to the config; drop RX settle workaround
 - **audio:** Create RecordAudioService plugins lazily; derive link test fragment counts from the frame budget
 - **audio:** Stop the playback ring from dropping or overwriting frames
+- **cli:** Stop trusting WAV header sizes and handle RIFF pad bytes
 
 ### Build
 
@@ -196,6 +197,7 @@ All notable changes to this project will be documented in this file.
 - **signal-chain:** OFDM transmit spectrum figures from test_ofdm_spectrum
 - **css:** Document SF chirp symbols, sync, SF range and computed rates
 - Update OFDM raw peaks and spectrum figures after padding whitening
+- Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
