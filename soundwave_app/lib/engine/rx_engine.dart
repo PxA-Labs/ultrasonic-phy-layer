@@ -16,6 +16,7 @@ import 'package:soundwave/engine/agc_processor.dart';
 import 'package:soundwave/engine/arq.dart';
 import 'package:soundwave/engine/link_frame.dart';
 import 'package:soundwave/engine/link_receiver.dart';
+import 'package:soundwave/engine/sample_fifo.dart';
 import 'package:soundwave/dsp/constellation.dart';
 
 class DecodedMessage {
@@ -62,7 +63,7 @@ class RxEngine {
   final bool _useIsolates;
 
   bool _isListening = false;
-  final List<double> _sampleBuffer = [];
+  final SampleFifo _sampleBuffer = SampleFifo();
   final StreamController<DecodedMessage> _messageStreamController =
       StreamController<DecodedMessage>.broadcast();
   final StreamController<SignalMetrics> _metricsController =
@@ -210,7 +211,7 @@ class RxEngine {
         // AGC normalises the level before detection/demodulation (#92).
         final sampleRate =
             (_configMap['sample_rate'] as num?)?.toInt() ?? 44100;
-        _sampleBuffer.addAll(_agcEnabled
+        _sampleBuffer.add(_agcEnabled
             ? _agc.process(chunk,
                 sampleRate: sampleRate > 0 ? sampleRate : 44100)
             : chunk);
@@ -251,10 +252,7 @@ class RxEngine {
     final window = geometry.searchWindowSamples;
     if (_sampleBuffer.length < window) return false;
 
-    final slice = Float32List(window);
-    for (var i = 0; i < window; i++) {
-      slice[i] = _sampleBuffer[i];
-    }
+    final slice = _sampleBuffer.take(window);
     final configPtr = SwConfig.fromMap(_configMap);
     int frameStart = -1;
     double snr = 0.0;
@@ -274,7 +272,7 @@ class RxEngine {
     if (frameStart < 0 || frameStart >= window) {
       // Keep the last preamble's worth so a preamble straddling the window
       // edge is still found on the next pass.
-      _sampleBuffer.removeRange(0, window - geometry.preambleSamples);
+      _sampleBuffer.drop(window - geometry.preambleSamples);
       return true;
     }
 
@@ -289,7 +287,7 @@ class RxEngine {
       timestamp: DateTime.now(),
     ));
     _emitCurrentMetrics(ModemLinkState.receiving);
-    _sampleBuffer.removeRange(0, frameStart);
+    _sampleBuffer.drop(frameStart);
     _pendingFrameSince = 0;
     return true;
   }
@@ -309,10 +307,7 @@ class RxEngine {
     }
 
     final n = reachedMax ? maxFrame : available;
-    final samples = Float32List(n);
-    for (var i = 0; i < n; i++) {
-      samples[i] = _sampleBuffer[i];
-    }
+    final samples = _sampleBuffer.take(n);
     _pendingFrameSince = available;
 
     Uint8List bytes;
@@ -336,7 +331,7 @@ class RxEngine {
         end < n ? Float32List.sublistView(samples, 0, end) : samples,
         decoded: true,
       );
-      _sampleBuffer.removeRange(0, consumed.clamp(0, _sampleBuffer.length));
+      _sampleBuffer.drop(consumed);
       _pendingFrameSince = null;
       return true;
     }
@@ -344,8 +339,7 @@ class RxEngine {
     if (reachedMax) {
       _onFrameError();
       _emitConstellation(samples, decoded: false);
-      _sampleBuffer.removeRange(
-          0, geometry.preambleSamples.clamp(0, _sampleBuffer.length));
+      _sampleBuffer.drop(geometry.preambleSamples);
       _pendingFrameSince = null;
       return true;
     }
