@@ -50,24 +50,30 @@ void ring_buffer_destroy(ring_buffer_t* rb) {
     }
 }
 
+// Writes what fits and never overwrites unread samples. Returns -1 if any
+// sample was dropped because the buffer was full.
 int ring_buffer_write(ring_buffer_t* rb, const int16_t* data, size_t count) {
     if (!rb || !data) return -1;
-    for (size_t i = 0; i < count; i++) {
+    size_t space = rb->capacity - ring_buffer_available(rb);
+    size_t n = count < space ? count : space;
+    for (size_t i = 0; i < n; i++) {
         rb->data[rb->write_pos % rb->capacity] = data[i];
         rb->write_pos++;
     }
-    return 0;
+    return n == count ? 0 : -1;
 }
 
+// Underflow is filled with silence; read_pos never passes write_pos, so audio
+// written after an idle gap is still played.
 int ring_buffer_read(ring_buffer_t* rb, int16_t* data, size_t count) {
     if (!rb || !data) return -1;
     for (size_t i = 0; i < count; i++) {
         if (rb->read_pos < rb->write_pos) {
             data[i] = rb->data[rb->read_pos % rb->capacity];
+            rb->read_pos++;
         } else {
             data[i] = 0;
         }
-        rb->read_pos++;
     }
     return 0;
 }
@@ -297,8 +303,9 @@ int audio_playback_write(audio_playback_t* play, const float* samples,
             fprintf(stderr, "soundwave: playback clamped %zu of %zu samples outside "
                             "[-1, 1] (%zu total)\n", clipped, count, play->clipped);
         }
-        ring_buffer_write(play->rb, temp, count);
+        int ret = ring_buffer_write(play->rb, temp, count);
         free(temp);
+        if (ret != 0) return SW_ERR_OVERFLOW;
     }
     return SW_OK;
 }

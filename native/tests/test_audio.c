@@ -72,6 +72,25 @@ void test_ring_buffer(void) {
         assert(underflow_buf[i] == 0);
     }
 
+    // 6. Audio written after an idle (underflowing) stretch is still read
+    ring_buffer_write(rb, write_data, 100);
+    int16_t after_idle[100] = {0};
+    ring_buffer_read(rb, after_idle, 100);
+    for (int i = 0; i < 100; i++) {
+        assert(after_idle[i] == write_data[i]);
+    }
+
+    // 7. A full buffer drops new samples instead of overwriting unread ones
+    ring_buffer_t* small = ring_buffer_create(10);
+    assert(ring_buffer_write(small, write_data, 15) == -1);
+    assert(ring_buffer_available(small) == 10);
+    int16_t first[10];
+    ring_buffer_read(small, first, 10);
+    for (int i = 0; i < 10; i++) {
+        assert(first[i] == write_data[i]);
+    }
+    ring_buffer_destroy(small);
+
     ring_buffer_destroy(rb);
     printf("PASS: ring buffer tests completed.\n");
 }
