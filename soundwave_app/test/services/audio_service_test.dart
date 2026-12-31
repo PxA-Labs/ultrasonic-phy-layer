@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soundwave/engine/tx_engine.dart';
+import 'package:soundwave/native/bindings.dart';
 import 'package:soundwave/services/audio_service.dart';
 
 import '../engine/mock_native.dart';
@@ -183,6 +184,14 @@ void main() {
       audio.dispose();
     });
 
+    test('concurrent startCapture calls open one native capture', () async {
+      final native = _BacklogNative(0);
+      final audio = NativeAudioService(const {}, native: native);
+      await Future.wait([audio.startCapture(), audio.startCapture()]);
+      expect(native.captureStarts, 1);
+      audio.dispose();
+    });
+
     test('RecordAudioService plays a short first frame immediately', () async {
       final played = <Uint8List>[];
       final audio = RecordAudioService(playWav: (wav) async => played.add(wav));
@@ -217,7 +226,14 @@ void main() {
 /// Capture device holding [backlog] samples, as after a late timer tick.
 class _BacklogNative extends MockSoundwaveNative {
   int backlog;
+  int captureStarts = 0;
   _BacklogNative(this.backlog);
+
+  @override
+  Pointer<Void> audioCaptureStart(Pointer<SwConfig> config) {
+    captureStarts++;
+    return super.audioCaptureStart(config);
+  }
 
   @override
   Float32List audioCaptureRead(Pointer<Void> handle, int count) {

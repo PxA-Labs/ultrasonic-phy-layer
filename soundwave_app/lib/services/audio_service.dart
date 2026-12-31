@@ -151,6 +151,9 @@ class NativeAudioService implements AudioService {
 
     // AAudio/OpenSL ES capture needs RECORD_AUDIO granted at runtime.
     await MicPermission.ensureGranted();
+    // A concurrent start may have opened the device during the wait; a
+    // second audioCaptureStart would leak a running capture stream.
+    if (_isCapturing) return;
 
     _captureHandle = _native.audioCaptureStart(_nativeConfig);
     _isCapturing = true;
