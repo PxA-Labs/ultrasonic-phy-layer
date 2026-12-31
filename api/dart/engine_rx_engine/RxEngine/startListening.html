@@ -88,7 +88,7 @@
       &#47;&#47; AGC normalises the level before detection&#47;demodulation (#92).
       final sampleRate =
           (_configMap[&#39;sample_rate&#39;] as num?)?.toInt() ?? 44100;
-      _sampleBuffer.addAll(_agcEnabled
+      _sampleBuffer.add(_agcEnabled
           ? _agc.process(chunk,
               sampleRate: sampleRate &gt; 0 ? sampleRate : 44100)
           : chunk);

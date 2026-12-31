@@ -77,6 +77,9 @@ Future&lt;void&gt; startCapture() async {
 
   &#47;&#47; AAudio&#47;OpenSL ES capture needs RECORD_AUDIO granted at runtime.
   await MicPermission.ensureGranted();
+  &#47;&#47; A concurrent start may have opened the device during the wait; a
+  &#47;&#47; second audioCaptureStart would leak a running capture stream.
+  if (_isCapturing) return;
 
   _captureHandle = _native.audioCaptureStart(_nativeConfig);
   _isCapturing = true;
