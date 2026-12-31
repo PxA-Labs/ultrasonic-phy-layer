@@ -75,11 +75,14 @@
   _metrics = _metrics.copyWith(connectionState: ModemLinkState.transmitting);
   _startThroughputTimer();
   notifyListeners();
+  &#47;&#47; Cleared up front: the send now lasts until it is done (ARQ retries
+  &#47;&#47; included), and text typed meanwhile must not be wiped.
+  final text = _txMessage;
+  _txMessage = &#39;&#39;;
   try {
-    await _txQueue.enqueue(_txMessage);
-    _txMessage = &#39;&#39;;
+    await _txQueue.enqueue(text);
   } catch (e) {
-    print(&#39;Failed to send message: $e&#39;);
+    _transferError = &#39;$e&#39;;
   } finally {
     _isTransmitting = false;
     _metrics = _metrics.copyWith(

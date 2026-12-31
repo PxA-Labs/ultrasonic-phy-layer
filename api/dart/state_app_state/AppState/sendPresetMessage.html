@@ -77,6 +77,8 @@
   notifyListeners();
   try {
     await _txQueue.enqueue(text);
+  } catch (e) {
+    _transferError = &#39;$e&#39;;
   } finally {
     _isTransmitting = false;
     _metrics = _metrics.copyWith(
