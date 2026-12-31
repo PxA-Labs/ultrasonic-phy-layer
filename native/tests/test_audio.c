@@ -81,15 +81,15 @@ void test_ring_buffer(void) {
     }
 
     // 7. A full buffer drops new samples instead of overwriting unread ones
-    ring_buffer_t* small = ring_buffer_create(10);
-    assert(ring_buffer_write(small, write_data, 15) == -1);
-    assert(ring_buffer_available(small) == 10);
+    ring_buffer_t* full_rb = ring_buffer_create(10);
+    assert(ring_buffer_write(full_rb, write_data, 15) == -1);
+    assert(ring_buffer_available(full_rb) == 10);
     int16_t first[10];
-    ring_buffer_read(small, first, 10);
+    ring_buffer_read(full_rb, first, 10);
     for (int i = 0; i < 10; i++) {
         assert(first[i] == write_data[i]);
     }
-    ring_buffer_destroy(small);
+    ring_buffer_destroy(full_rb);
 
     ring_buffer_destroy(rb);
     printf("PASS: ring buffer tests completed.\n");
