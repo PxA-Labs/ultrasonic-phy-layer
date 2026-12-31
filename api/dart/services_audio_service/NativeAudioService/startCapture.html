@@ -85,17 +85,16 @@ Future&lt;void&gt; startCapture() async {
   _captureTimer = Timer.periodic(const Duration(milliseconds: 10), (timer) {
     if (!_isCapturing || _captureHandle == null) return;
     try {
-      &#47;&#47; Read 10ms of samples at 44100Hz (~441 float samples)
-      final samples = _native.audioCaptureRead(
-        _captureHandle!,
-        441,
-      );
-      if (samples.isNotEmpty) {
-        final doubleSamples = Float64List(samples.length);
-        for (int i = 0; i &lt; samples.length; i++) {
-          doubleSamples[i] = samples[i].toDouble();
+      &#47;&#47; Drain everything captured: timer ticks arrive late, so a fixed
+      &#47;&#47; 10 ms read falls behind until the 1 s native ring drops audio.
+      &#47;&#47; 16 chunks &gt; the 1 s ring, so one tick always empties it.
+      const chunk = 4096;
+      for (var i = 0; i &lt; 16; i++) {
+        final samples = _native.audioCaptureRead(_captureHandle!, chunk);
+        if (samples.isNotEmpty) {
+          _audioStreamController.add(Float64List.fromList(samples));
         }
-        _audioStreamController.add(doubleSamples);
+        if (samples.length &lt; chunk) break;
       }
     } catch (e) {
       print(&#39;Native capture read error: $e&#39;);

@@ -61,7 +61,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="DecodedMessage.new" class="callable">
-          <span class="name"><a href="../engine_rx_engine/DecodedMessage/DecodedMessage.html">DecodedMessage</a></span><span class="signature">({<span class="parameter" id="param-text"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="param-snr"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">snr</span>, </span><span class="parameter" id="param-timestamp"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">timestamp</span>, </span><span class="parameter" id="param-rawBytes"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span> <span class="parameter-name">rawBytes</span></span>})</span>
+          <span class="name"><a href="../engine_rx_engine/DecodedMessage/DecodedMessage.html">DecodedMessage</a></span><span class="signature">({<span class="parameter" id="param-text"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="param-snr"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">snr</span>, </span><span class="parameter" id="param-timestamp"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">timestamp</span>, </span><span class="parameter" id="param-rawBytes"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span> <span class="parameter-name">rawBytes</span>, </span><span class="parameter" id="param-file"><span class="type-annotation"><a href="../engine_rx_engine/ReceivedFile-class.html">ReceivedFile</a>?</span> <span class="parameter-name">file</span></span>})</span>
         </dt>
         <dd>
           
@@ -75,6 +75,18 @@
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="file" class="property">
+  <span class="name"><a href="../engine_rx_engine/DecodedMessage/file.html">file</a></span>
+  <span class="signature">&#8594; <a href="../engine_rx_engine/ReceivedFile-class.html">ReceivedFile</a>?</span>
+  
+
+</dt>
+<dd>
+  Set when this item is a link-layer file (offline decoding only).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>

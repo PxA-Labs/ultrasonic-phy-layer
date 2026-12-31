@@ -1737,6 +1737,8 @@
 <li><strong>sync:</strong> Zero-pad the analytic-signal FFT to a fast length</li>
 <li><strong>tx:</strong> Stop playback when a transfer is cancelled</li>
 <li><strong>cli:</strong> Grow the modulate buffer when the frame needs more samples</li>
+<li><strong>fec:</strong> Make the CRC and GF(256) tables precomputed constants</li>
+<li><strong>audio:</strong> Drain the whole native capture backlog on each poll</li>
 </ul>
 <h3 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1849,6 +1851,9 @@
 <li>Update CHANGELOG.md [skip ci]</li>
 <li>Update CHANGELOG.md [skip ci]</li>
 <li>Update CHANGELOG.md [skip ci]</li>
+<li>Update CHANGELOG.md [skip ci]</li>
+<li>Update CHANGELOG.md [skip ci]</li>
+<li>Update CHANGELOG.md [skip ci]</li>
 </ul>
 <h3 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1906,6 +1911,7 @@
 <h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>sync:</strong> FFT overlap-save correlation for CSS sync; replay fuzz regressions in CTest (#28)</li>
+<li><strong>sync:</strong> Slide the Schmidl-Cox sums instead of re-summing each offset</li>
 </ul>
 <h3 id="refactoring">Refactoring<a class="headerlink" href="#refactoring" title="Permanent link">&para;</a></h3>
 <ul>

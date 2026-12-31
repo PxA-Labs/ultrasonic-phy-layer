@@ -82,7 +82,12 @@ settings and logs every decoded message.</p>
     signal.sampleRate,
   );
   for (final m in decoded) {
-    addDecodedMessage(m, mode: mode, logPrefix: &#39;[file] &#39;);
+    final file = m.file;
+    if (file != null) {
+      await _onFileReceived(file); &#47;&#47; saved and listed like a live transfer
+    } else {
+      addDecodedMessage(m, mode: mode, logPrefix: &#39;[file] &#39;);
+    }
   }
   return decoded;
 }</code></pre>

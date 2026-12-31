@@ -171,8 +171,9 @@
 <dd>
   Runs <code>samples</code> through an <a href="../engine_rx_engine/RxEngine-class.html">RxEngine</a> configured with <code>config</code> (its
 <code>sample_rate</code> replaced by <code>sampleRate</code>) and returns every message that
-decodes. Silence is appended so frames ending at the very end of the
-file still get their final decode attempt.
+decodes, including link-layer files (see <a href="../engine_rx_engine/DecodedMessage/file.html">DecodedMessage.file</a>).
+Silence is appended so frames ending at the very end of the file still
+get their final decode attempt.
   
 
 </dd>
