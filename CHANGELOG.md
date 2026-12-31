@@ -104,6 +104,7 @@ All notable changes to this project will be documented in this file.
 - **export:** Decode file transfers in imported recordings
 - **rx:** Handle stop and failure during a pending capture start
 - **tx:** Report failed text sends instead of swallowing them
+- **audio:** Open one native capture when starts overlap
 
 ### Build
 
@@ -206,6 +207,7 @@ All notable changes to this project will be documented in this file.
 - **signal-chain:** OFDM transmit spectrum figures from test_ofdm_spectrum
 - **css:** Document SF chirp symbols, sync, SF range and computed rates
 - Update OFDM raw peaks and spectrum figures after padding whitening
+- Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
