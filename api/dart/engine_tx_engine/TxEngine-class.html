@@ -252,6 +252,8 @@ slow CSS settings (e.g. 74 bytes at SF10 / 2 kHz).
 </dt>
 <dd>
   Aborts the fragmented transfer in progress.
+Also stops playback: a queued frame would otherwise play on for up to
+~15 s and could still be received and ACKed.
   
 
 </dd>

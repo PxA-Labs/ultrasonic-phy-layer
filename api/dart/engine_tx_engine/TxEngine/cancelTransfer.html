@@ -62,14 +62,19 @@
     </section>
     
 <section class="desc markdown">
-  <p>Aborts the fragmented transfer in progress.</p>
+  <p>Aborts the fragmented transfer in progress.
+Also stops playback: a queued frame would otherwise play on for up to
+~15 s and could still be received and ACKed.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void cancelTransfer() =&gt; _arq.cancel();</code></pre>
+  <pre class="language-dart"><code class="language-dart">void cancelTransfer() {
+  _arq.cancel();
+  _audio.stopPlayback();
+}</code></pre>
 </section>
 
 

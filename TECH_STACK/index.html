@@ -2268,21 +2268,17 @@
 <a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>
 <a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="c"># DSP Core library</span>
 <a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">soundwave</span><span class="w"> </span><span class="s">STATIC</span>
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">    </span><span class="s">src/encoder.c</span>
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="w">    </span><span class="s">src/modulator.c</span>
-<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="w">    </span><span class="s">src/synchronizer.c</span>
-<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="w">    </span><span class="s">src/demodulator.c</span>
-<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="w">    </span><span class="s">src/audio_io.c</span>
-<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="p">)</span>
-<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">soundwave</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">include</span><span class="p">)</span>
-<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">soundwave</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">kiss_fft</span><span class="w"> </span><span class="s">miniaudio</span><span class="p">)</span>
-<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>
-<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="c"># Shared library for FFI</span>
-<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">soundwave_shared</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="o">$&lt;</span><span class="nv">TARGET_OBJECTS:soundwave</span><span class="o">&gt;</span><span class="p">)</span>
-<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">soundwave_shared</span><span class="w"> </span><span class="s">PROPERTIES</span>
-<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a><span class="w">    </span><span class="s">OUTPUT_NAME</span><span class="w"> </span><span class="s2">"soundwave"</span>
-<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a><span class="w">    </span><span class="s">PREFIX</span><span class="w"> </span><span class="s2">"lib"</span>
-<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="p">)</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">    </span><span class="s">src/audio_io.c</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="p">)</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">soundwave</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">include</span><span class="p">)</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">soundwave</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">kiss_fft</span><span class="w"> </span><span class="s">miniaudio</span><span class="p">)</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="c"># Shared library for FFI</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">soundwave_shared</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="o">$&lt;</span><span class="nv">TARGET_OBJECTS:soundwave</span><span class="o">&gt;</span><span class="p">)</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">soundwave_shared</span><span class="w"> </span><span class="s">PROPERTIES</span>
+<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="w">    </span><span class="s">OUTPUT_NAME</span><span class="w"> </span><span class="s2">"soundwave"</span>
+<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="w">    </span><span class="s">PREFIX</span><span class="w"> </span><span class="s2">"lib"</span>
+<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h2 id="7-dependency-summary">7. Dependency Summary<a class="headerlink" href="#7-dependency-summary" title="Permanent link">&para;</a></h2>
