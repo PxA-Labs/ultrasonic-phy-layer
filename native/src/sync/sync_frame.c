@@ -54,16 +54,6 @@ void sync_zc_generate(int root, int length, float* zc_real, float* zc_imag) {
     }
 }
 
-void sync_zc_correlate(const float* y_real, const float* y_imag, size_t len,
-                       const float* zc_real, const float* zc_imag, size_t zc_len,
-                       float* R) {
-    for (size_t m = 0; m <= len - zc_len; m++) {
-        double sum_real = 0.0, sum_imag = 0.0;
-        simd_complex_dot_product(y_real + m, y_imag + m, zc_real, zc_imag, zc_len, &sum_real, &sum_imag);
-        R[m] = (float)(sum_real * sum_real + sum_imag * sum_imag);
-    }
-}
-
 int sync_detect_frame(const float* samples, size_t len,
                       const sync_config_t* cfg,
                       size_t* frame_start, float* detected_snr) {
