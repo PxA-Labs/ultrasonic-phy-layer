@@ -24,11 +24,15 @@ class DecodedMessage {
   final DateTime timestamp;
   final Uint8List rawBytes;
 
+  /// Set when this item is a link-layer file (offline decoding only).
+  final ReceivedFile? file;
+
   const DecodedMessage({
     required this.text,
     required this.snr,
     required this.timestamp,
     required this.rawBytes,
+    this.file,
   });
 }
 

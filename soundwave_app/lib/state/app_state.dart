@@ -844,7 +844,12 @@ class AppState extends ChangeNotifier {
       signal.sampleRate,
     );
     for (final m in decoded) {
-      addDecodedMessage(m, mode: mode, logPrefix: '[file] ');
+      final file = m.file;
+      if (file != null) {
+        await _onFileReceived(file); // saved and listed like a live transfer
+      } else {
+        addDecodedMessage(m, mode: mode, logPrefix: '[file] ');
+      }
     }
     return decoded;
   }
