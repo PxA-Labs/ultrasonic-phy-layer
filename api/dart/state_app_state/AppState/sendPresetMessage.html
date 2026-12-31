@@ -69,6 +69,8 @@
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; sendPresetMessage(String text) async {
   if (_rejectUnsendableConfig()) return;
+  &#47;&#47; ARQ needs the receiver&#39;s ACKs, which are only heard while listening.
+  if (_arqEnabled &amp;&amp; !_isListening) toggleListening();
   _isTransmitting = true;
   _metrics = _metrics.copyWith(connectionState: ModemLinkState.transmitting);
   _startThroughputTimer();

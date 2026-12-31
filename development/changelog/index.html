@@ -1683,18 +1683,38 @@
 <li><strong>app:</strong> Do not return a Future from setState in the storage card</li>
 <li><strong>android:</strong> Import Properties in app build script</li>
 <li><strong>ci:</strong> Gate Android signature check on apksigner exit status, not cert wording</li>
-<li><strong>ci:</strong> Pin macOS build to Flutter 3.50.0 to avoid 3.47 gen_snapshot crash</li>
 <li><strong>ci:</strong> Resolve libunwind conflict on ubuntu-22.04 desktop builds</li>
 <li><strong>linux:</strong> Avoid SIGPIPE false failure when checking .deb contents</li>
 <li><strong>release:</strong> Checksum and publish a flattened asset set</li>
 <li><strong>ci:</strong> Pin Flutter 3.50.0 to avoid macOS AOT snapshotter crash</li>
 <li><strong>ci:</strong> Pin Flutter 3.50.0 only for macOS desktop jobs</li>
+<li><strong>app:</strong> Drop unused import after FileGateway switch</li>
+<li><strong>app:</strong> Numeric-safe level semantics; test true 200% linear text scale</li>
+<li><strong>app:</strong> Onboarding permission button follows the same platform switch as the gate</li>
+<li><strong>sync:</strong> Double both parts of positive bins in analytic signal</li>
+<li><strong>ofdm:</strong> Back off FFT window into CP and estimate CFO on it</li>
+<li><strong>docs:</strong> Exclude dart doc markdown from nav check; re-sync BER sweep windows on sw_detect_frame offset</li>
+<li><strong>docs:</strong> Track frame slots from a verified anchor in the BER sweep decoder</li>
+<li><strong>ofdm:</strong> Confine OFDM to the configured ultrasonic band</li>
+<li><strong>ofdm:</strong> Demodulate every symbol whose FFT window fits; drop padding workarounds</li>
+<li><strong>app:</strong> Serialise settings writes and enable sample save on first audio</li>
+<li><strong>ofdm,cli:</strong> Earliest matched-filter preamble; CLI demodulates from detected start</li>
+<li><strong>css:</strong> Score preamble slots against the mean slot energy and the weaker down slot</li>
+<li><strong>css:</strong> Explicit preamble slot bounds for static analysis; silence GCC stringop false positive</li>
+<li><strong>css:</strong> Explicit window bound in sliding max for static analysis</li>
+<li><strong>tx:</strong> Peak-normalize OFDM frames to cfg.amplitude and guard playback</li>
+<li><strong>ofdm:</strong> Whiten the last symbol's padding to cut the frame crest factor</li>
 <li><strong>android:</strong> Import Properties in app build script</li>
 <li><strong>ci:</strong> Gate Android signature check on apksigner exit status, not cert wording</li>
+<li><strong>ci:</strong> Pin macOS build to Flutter 3.50.0 to avoid 3.47 gen_snapshot crash</li>
 <li><strong>ci:</strong> Pin macOS build to Flutter 3.50.0 to avoid 3.47 gen_snapshot crash</li>
 <li><strong>android:</strong> Import Properties in app build script</li>
 <li><strong>ci:</strong> Gate Android signature check on apksigner exit status, not cert wording</li>
 <li><strong>ci:</strong> Pin macOS build to Flutter 3.50.0 to avoid 3.47 gen_snapshot crash</li>
+<li><strong>tx:</strong> Deliver the first frame; size frames to the config; drop RX settle workaround</li>
+<li><strong>audio:</strong> Create RecordAudioService plugins lazily; derive link test fragment counts from the frame budget</li>
+<li><strong>audio:</strong> Stop the playback ring from dropping or overwriting frames</li>
+<li><strong>cli:</strong> Stop trusting WAV header sizes and handle RIFF pad bytes</li>
 </ul>
 <h3 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1714,9 +1734,15 @@
 <li>Remove redundant auto-format and auto-commit steps in ci.yml</li>
 <li>Add sanitizer, libFuzzer and static-analysis jobs; document workflow (#28)</li>
 <li><strong>build:</strong> Produce debug/split release APKs and AAB with packaged .so checks</li>
-<li><strong>build:</strong> Produce debug/split release APKs and AAB with packaged .so checks</li>
-<li><strong>build:</strong> Produce debug/split release APKs and AAB with packaged .so checks</li>
 <li>Temporary format diff job (to be removed)</li>
+<li><strong>docs:</strong> Add MkDocs Material site with Doxygen and dart doc API builds (#37)</li>
+<li>Add coverage gates, quality dashboard and Linux integration test job</li>
+<li>Annotate coverage numbers and fix dashboard artifact paths</li>
+<li>List least-covered files and locate dashboard summaries</li>
+<li>Annotate uncovered line ranges for the least-covered files</li>
+<li>Enforce coverage thresholds and document the quality gates</li>
+<li><strong>build:</strong> Produce debug/split release APKs and AAB with packaged .so checks</li>
+<li><strong>build:</strong> Produce debug/split release APKs and AAB with packaged .so checks</li>
 </ul>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1781,11 +1807,22 @@
 <li>Update CHANGELOG.md [skip ci]</li>
 <li>Update CHANGELOG.md [skip ci]</li>
 <li>Update CHANGELOG.md [skip ci]</li>
-<li>Update CHANGELOG.md [skip ci]</li>
-<li>Update CHANGELOG.md [skip ci]</li>
-<li>Update CHANGELOG.md [skip ci]</li>
 <li><strong>ci:</strong> Document desktop packaging, signing secrets and dry-run releases</li>
 <li><strong>ci:</strong> Note the macOS Flutter pin</li>
+<li>Document analytic signal, FFT window backoff and CFO/noise estimates</li>
+<li>Add site pages, verified C/Dart API reference and Signal Lab (#37)</li>
+<li><strong>testing:</strong> Add field test and hardware profiling plans with BER sweep tool (#96, #98)</li>
+<li><strong>legal:</strong> Draft privacy policy, terms of service and Play Store listing (#97)</li>
+<li><strong>readme:</strong> Describe the real project structure, status and build steps</li>
+<li><strong>signal-chain:</strong> OFDM transmit spectrum figures from test_ofdm_spectrum</li>
+<li><strong>css:</strong> Document SF chirp symbols, sync, SF range and computed rates</li>
+<li>Update OFDM raw peaks and spectrum figures after padding whitening</li>
+<li>Update CHANGELOG.md [skip ci]</li>
+<li>Update CHANGELOG.md [skip ci]</li>
+<li>Update CHANGELOG.md [skip ci]</li>
+<li>Update CHANGELOG.md [skip ci]</li>
+<li>Update CHANGELOG.md [skip ci]</li>
+<li>Update CHANGELOG.md [skip ci]</li>
 <li>Update CHANGELOG.md [skip ci]</li>
 </ul>
 <h3 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h3>
@@ -1816,21 +1853,29 @@
 <li><strong>settings:</strong> Persist modem settings, add BPSK/QPSK selector, fix CP options (#88)</li>
 <li><strong>agc:</strong> Native automatic gain control with FFI API (#92)</li>
 <li><strong>app:</strong> Apply AGC in the RX pipeline with settings toggle and gain readout (#92)</li>
+<li><strong>link:</strong> Payload fragmentation, file transfer and stop-and-wait ARQ (#89, #100)</li>
 <li><strong>app:</strong> WAV recording, signal import/demodulation and message export (#33)</li>
 <li><strong>android:</strong> Build libsoundwave.so with the NDK and use AAudio/OpenSL ES</li>
 <li><strong>app:</strong> Request RECORD_AUDIO at runtime and load libsoundwave.so on Android</li>
 <li><strong>desktop:</strong> Bundle libsoundwave and package Windows/macOS/Linux builds</li>
 <li><strong>release:</strong> Sign, package and checksum desktop builds with dry-run mode</li>
-<li><strong>android:</strong> Build libsoundwave.so with the NDK and use AAudio/OpenSL ES</li>
-<li><strong>app:</strong> Request RECORD_AUDIO at runtime and load libsoundwave.so on Android</li>
-<li><strong>android:</strong> Build libsoundwave.so with the NDK and use AAudio/OpenSL ES</li>
-<li><strong>app:</strong> Request RECORD_AUDIO at runtime and load libsoundwave.so on Android</li>
 <li><strong>monitor:</strong> Spectrum analyzer, waterfall and OFDM constellation widgets (#71, #91)</li>
+<li><strong>app:</strong> Add WCAG AA light/dark themes, onboarding tutorial and accessibility pass (#93)</li>
+<li><strong>cli:</strong> Adopt the app frame format; whiten OFDM data; verify preamble</li>
+<li><strong>css:</strong> SF-bit LoRa-style chirp symbols with robust whole-buffer preamble sync</li>
+<li><strong>app:</strong> CSS geometry from SF and bandwidth; remove dead CSS knobs</li>
+<li><strong>android:</strong> Build libsoundwave.so with the NDK and use AAudio/OpenSL ES</li>
+<li><strong>app:</strong> Request RECORD_AUDIO at runtime and load libsoundwave.so on Android</li>
+<li><strong>android:</strong> Build libsoundwave.so with the NDK and use AAudio/OpenSL ES</li>
+<li><strong>app:</strong> Request RECORD_AUDIO at runtime and load libsoundwave.so on Android</li>
 </ul>
 <h3 id="maintenance">Maintenance<a class="headerlink" href="#maintenance" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Change license from MIT to Apache 2.0</li>
 <li>Merge main into feat/ci-benchmarking</li>
+<li>Remove temporary format helper workflow</li>
+<li>Temporary format helper workflow</li>
+<li>Remove temporary format helper workflow</li>
 <li>Land stacked PRs #118, #120, #121 and #119 (#122)</li>
 </ul>
 <h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h3>
@@ -1846,7 +1891,12 @@
 <li>Remove trailing whitespace in dashboard_test.dart</li>
 <li><strong>ui:</strong> Format audio_service.dart according to dart format guidelines</li>
 <li><strong>ui:</strong> Apply standard dart format to audio_service.dart</li>
+<li>Apply dart format and fix analyzer warning</li>
 <li>Dart format test files; drop temporary format job</li>
+<li><strong>test:</strong> Dart format</li>
+<li>Format rx_stream_start_test</li>
+<li>Format tx_engine_test</li>
+<li>Format link_engines_test</li>
 </ul>
 <h3 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1854,14 +1904,62 @@
 <li><strong>app:</strong> Fix ProviderNotFound, CSV csv contains format, closeTo tolerance, and ServicesBinding in tests</li>
 <li><strong>native:</strong> Real TX-&gt;audio-&gt;RX loopback tests, run in CI against this commit's DSP (#88)</li>
 <li><strong>native:</strong> Memory-safety regression suite and ASan canaries (#28)</li>
+<li><strong>link:</strong> Fix zone and capture-start races in link-layer tests</li>
+<li><strong>link:</strong> Diagnostics for broadcast loopback</li>
+<li><strong>link:</strong> Fix diagnostics string</li>
+<li><strong>link:</strong> Format diagnostics</li>
+<li><strong>link:</strong> Settle receivers on background noise before transfers</li>
 <li><strong>native:</strong> Pad constellation test frames, report per-symbol EVM</li>
 <li>Bound constellation EVM by the measured clean-loopback level</li>
 <li>Check constellation decisions against frame bits; diagnose monitor peak</li>
 <li>Pad native constellation frames; pump monitor test past throttle</li>
+<li><strong>app:</strong> Use isSemantics instead of deprecated containsSemantics</li>
+<li><strong>app:</strong> Scroll settings controls fully into view before tapping</li>
+<li><strong>app:</strong> Measure text scale on body text, not the clamped AppBar title</li>
+<li><strong>app:</strong> Scroll to the OFDM card in the 200% text test</li>
+<li>Temporary OFDM EVM diagnostic (baseline)</li>
+<li>Bound noiseless OFDM loopback EVM below 1 %</li>
+<li>Remove temporary OFDM EVM diagnostic</li>
+<li><strong>docs:</strong> Add verbose window logging to the BER sweep smoke test</li>
+<li><strong>app:</strong> Load UI preferences before boot in integration test; fix coverage report dir</li>
+<li><strong>native:</strong> Add packet/FEC and C API error-path tests</li>
+<li><strong>app:</strong> AppState link-layer e2e, SharedPreferences store and status bar state tests</li>
+<li><strong>app:</strong> File transfer progress card states</li>
+<li><strong>app:</strong> Drop unnecessary import</li>
+<li><strong>native:</strong> RS decoder stages, OFDM frame negotiation, CSS sync defaults, pilot SNR</li>
+<li><strong>app:</strong> Message log actions save/cancel/failure flows</li>
+<li>Fix formatting and give CSS sync test a realistic capture length</li>
+<li><strong>app:</strong> Settings controls drive AppState</li>
+<li><strong>app:</strong> Offline decode on a background isolate with the real DSP</li>
+<li><strong>app:</strong> FFI error codes surface as SwException</li>
+<li><strong>app:</strong> Capture audio before building the log actions</li>
+<li><strong>app:</strong> Drop unnecessary import</li>
+<li><strong>app:</strong> Wait for async transfer progress and sequential prefs saves</li>
+<li><strong>app:</strong> Reproduce lost same-tick settings saves and stale sample button</li>
+<li><strong>app:</strong> Cross-decode app and soundwave-cli WAV files in CI</li>
+<li><strong>ofdm:</strong> Band-aware config boundaries; zero-init FFT buffers; spectrum report in CI</li>
+<li><strong>css:</strong> Adapt API/sync tests to SF symbols; full-preamble lag scoring at buffer end</li>
+<li><strong>css:</strong> Cover argument, config and hostile-input edge cases; clamp narrowing casts</li>
+<li><strong>api:</strong> CSS-only geometry check uses a band the OFDM plan accepts</li>
+<li>Reference spectrum/EVM checks to the TX frame gain; fix test ordering</li>
+<li>Reproduce first-frame playback drop and first-frame RX failures</li>
+<li><strong>audio:</strong> Avoid the Windows 'small' macro in the ring buffer test</li>
 </ul>
 <h3 id="merge">Merge<a class="headerlink" href="#merge" title="Permanent link">&para;</a></h3>
 <ul>
+<li>WAV recording, signal import &amp; message export (#33)</li>
+<li>Android NDK build, AAudio backend &amp; APK/AAB CI (#87, #94)</li>
 <li>Android NDK branch into desktop pipeline (stack on #124)</li>
+<li>Desktop packaging &amp; release pipeline (#95, #35)</li>
+<li>Spectrum analyzer, waterfall &amp; constellation (#71, #91)</li>
+<li>Integrate origin/integration/overnight into fragmentation/ARQ branch</li>
+<li>Theme, onboarding &amp; accessibility (#93)</li>
+<li>Integrate latest origin/integration/overnight (theme, onboarding, a11y)</li>
+<li>Fix OFDM analytic-signal/equalizer EVM</li>
+<li>Docs site, README, legal drafts &amp; test plans (#37, #97, #96, #98)</li>
+<li>Coverage gates, quality dashboard &amp; integration tests (#34, #36)</li>
+<li>Settings save race &amp; sample button fixes</li>
+<li>Real spreading-factor CSS &amp; robust CSS sync</li>
 </ul>
 
 
