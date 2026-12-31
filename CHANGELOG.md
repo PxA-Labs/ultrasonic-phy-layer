@@ -100,6 +100,7 @@ All notable changes to this project will be documented in this file.
 - **tx:** Stop playback when a transfer is cancelled
 - **cli:** Grow the modulate buffer when the frame needs more samples
 - **fec:** Make the CRC and GF(256) tables precomputed constants
+- **audio:** Drain the whole native capture backlog on each poll
 
 ### Build
 
@@ -202,6 +203,7 @@ All notable changes to this project will be documented in this file.
 - **signal-chain:** OFDM transmit spectrum figures from test_ofdm_spectrum
 - **css:** Document SF chirp symbols, sync, SF range and computed rates
 - Update OFDM raw peaks and spectrum figures after padding whitening
+- Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
