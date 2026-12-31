@@ -74,7 +74,15 @@
   _agc.reset();
   _emitCurrentMetrics(ModemLinkState.listening);
 
+  &#47;&#47; startCapture awaits the mic permission; a stop (or stop + restart)
+  &#47;&#47; during that wait must not leave this start&#39;s capture running.
+  final start = ++_startGeneration;
   _audio.startCapture().then((_) {
+    if (start != _startGeneration) {
+      &#47;&#47; Stale start: release capture unless a newer start is using it.
+      if (!_isListening) _audio.stopCapture();
+      return;
+    }
     _audioSubscription = _audio.audioStream.listen((chunk) async {
       if (!_isListening) return;
       &#47;&#47; AGC normalises the level before detection&#47;demodulation (#92).
@@ -88,6 +96,10 @@
     }, onError: (err) {
       debugPrint(&#39;RX Engine audio stream error: $err&#39;);
     });
+  }, onError: (Object err) {
+    if (start != _startGeneration) return;
+    stopListening();
+    _messageStreamController.addError(err);
   });
 
   return _messageStreamController.stream;

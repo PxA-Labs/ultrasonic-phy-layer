@@ -94,7 +94,9 @@
       _lastSnr = msg.snr;
       addDecodedMessage(msg);
     }, onError: (err) {
-      print(&#39;RX stream error: $err&#39;);
+      &#47;&#47; Capture failed to start (e.g. mic permission denied).
+      _transferError = &#39;Could not start listening: $err&#39;;
+      if (_isListening) toggleListening();
     });
   }
   notifyListeners();

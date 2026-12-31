@@ -69,6 +69,7 @@
   <pre class="language-dart"><code class="language-dart">void stopListening() {
   if (!_isListening) return;
   _isListening = false;
+  _startGeneration++;
   _pendingFrameSince = null;
   _audioSubscription?.cancel();
   _audioSubscription = null;
