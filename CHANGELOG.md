@@ -95,6 +95,8 @@ All notable changes to this project will be documented in this file.
 - **audio:** Create RecordAudioService plugins lazily; derive link test fragment counts from the frame budget
 - **audio:** Stop the playback ring from dropping or overwriting frames
 - **cli:** Stop trusting WAV header sizes and handle RIFF pad bytes
+- **arq:** Listen for ACKs when sending text with ARQ on
+- **sync:** Zero-pad the analytic-signal FFT to a fast length
 
 ### Build
 
@@ -197,6 +199,7 @@ All notable changes to this project will be documented in this file.
 - **signal-chain:** OFDM transmit spectrum figures from test_ofdm_spectrum
 - **css:** Document SF chirp symbols, sync, SF range and computed rates
 - Update OFDM raw peaks and spectrum figures after padding whitening
+- Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
