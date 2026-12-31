@@ -93,6 +93,7 @@ All notable changes to this project will be documented in this file.
 - **ci:** Pin macOS build to Flutter 3.50.0 to avoid 3.47 gen_snapshot crash
 - **tx:** Deliver the first frame; size frames to the config; drop RX settle workaround
 - **audio:** Create RecordAudioService plugins lazily; derive link test fragment counts from the frame budget
+- **audio:** Stop the playback ring from dropping or overwriting frames
 
 ### Build
 
@@ -195,6 +196,7 @@ All notable changes to this project will be documented in this file.
 - **signal-chain:** OFDM transmit spectrum figures from test_ofdm_spectrum
 - **css:** Document SF chirp symbols, sync, SF range and computed rates
 - Update OFDM raw peaks and spectrum figures after padding whitening
+- Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
@@ -319,6 +321,7 @@ All notable changes to this project will be documented in this file.
 - **api:** CSS-only geometry check uses a band the OFDM plan accepts
 - Reference spectrum/EVM checks to the TX frame gain; fix test ordering
 - Reproduce first-frame playback drop and first-frame RX failures
+- **audio:** Avoid the Windows 'small' macro in the ring buffer test
 
 ### Merge
 
