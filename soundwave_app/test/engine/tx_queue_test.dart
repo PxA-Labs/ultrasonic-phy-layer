@@ -62,5 +62,20 @@ void main() {
       expect(elapsed, greaterThanOrEqualTo(150));
       expect(mockAudio.isPlaying, true);
     });
+
+    test('enqueue reports a failed text send to the caller', () async {
+      final queue =
+          TxQueue(txEngine: _FailingTx(native: mockNative, audio: mockAudio));
+      await expectLater(queue.enqueue('lost'), throwsA(isA<StateError>()));
+    });
   });
+}
+
+class _FailingTx extends TxEngine {
+  _FailingTx({super.native, required super.audio})
+      : super(configMap: {}, useIsolates: false);
+
+  @override
+  Future<void> sendMessage(String text) async =>
+      throw StateError('max retries');
 }
