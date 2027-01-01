@@ -147,8 +147,12 @@ jobs:
       - name: Verify signatures and bundle
         if: steps.check.outputs.has_pubspec == 'true'
         run: |
+          set -euo pipefail
+          # Only the release APKs: app-debug.apk in the same folder keeps the debug key.
+          mkdir -p "$RUNNER_TEMP/release-apks"
+          cp build/app/outputs/flutter-apk/app-*-release.apk "$RUNNER_TEMP/release-apks/"
           ../.github/scripts/android_signing.sh verify \
-            --apk-dir build/app/outputs/flutter-apk \
+            --apk-dir "$RUNNER_TEMP/release-apks" \
             --aab build/app/outputs/bundle/release/app-release.aab \
             --bundletool "$RUNNER_TEMP/bundletool.jar"
 
