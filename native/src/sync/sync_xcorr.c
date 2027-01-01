@@ -74,16 +74,3 @@ done:
     return rc;
 }
 
-int sync_xcorr_power_fft(const float* y, size_t y_len,
-                         const float* s, size_t s_len,
-                         float* power, size_t count) {
-    if (!power || s_len == 0 || y_len < s_len || count > y_len - s_len + 1) return -1;
-    float* R = (float*)malloc((y_len - s_len + 1) * sizeof(float));
-    if (!R) return -1;
-    int rc = sync_xcorr_fft(y, y_len, s, s_len, R);
-    if (rc == 0) {
-        for (size_t m = 0; m < count; m++) power[m] = R[m] * R[m];
-    }
-    free(R);
-    return rc;
-}

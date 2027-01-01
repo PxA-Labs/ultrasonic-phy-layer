@@ -9,11 +9,7 @@
 // Compute CRC-32 over data[0..len-1]. Returns the CRC value.
 uint32_t crc32_compute(const uint8_t* data, size_t len);
 
-// Pre-compute CRC table (idempotent, called automatically on first use).
-void     crc32_init_table(void);
-
-// Fast table-driven CRC-32 (same result as crc32_compute, but must call
-// crc32_init_table once first).
+// Same as crc32_compute (both use the precomputed table).
 uint32_t crc32_compute_fast(const uint8_t* data, size_t len);
 
 // Append 4-byte CRC-32 in big-endian to buffer after data_len bytes.

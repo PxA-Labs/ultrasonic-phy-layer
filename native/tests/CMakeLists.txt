@@ -6,6 +6,8 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 # Helper: create a C test executable and register it
 function(sw_add_test TEST_NAME TEST_SOURCE)
     add_executable(${TEST_NAME} ${TEST_SOURCE})
+    # Tests check with assert(): keep it on in Release builds (CI uses them).
+    target_compile_options(${TEST_NAME} PRIVATE $<IF:$<C_COMPILER_ID:MSVC>,/UNDEBUG,-UNDEBUG>)
     target_link_libraries(${TEST_NAME} PRIVATE soundwave kiss_fft miniaudio)
     if(NOT WIN32)
         target_link_libraries(${TEST_NAME} PRIVATE m)
@@ -48,6 +50,9 @@ sw_add_test(test_tx_peak            test_tx_peak.c)
 sw_add_test(test_cli_frame          test_cli_frame.c)
 target_sources(test_cli_frame PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../tools/soundwave_cli/frame_format.c)
 target_include_directories(test_cli_frame PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../tools/soundwave_cli)
+sw_add_test(test_cli_wav            test_cli_wav.c)
+target_sources(test_cli_wav PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../tools/soundwave_cli/wav_util.c)
+target_include_directories(test_cli_wav PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../tools/soundwave_cli)
 
 # Sanitizer canary (issue #28): deliberate memory errors that ASan must report.
 # A silently missing sanitizer prints no report, so the test fails.

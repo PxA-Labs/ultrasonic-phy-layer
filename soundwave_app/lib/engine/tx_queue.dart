@@ -29,12 +29,12 @@ class TxQueue {
 
   TxQueue({required this.txEngine});
 
-  List<QueuedMessage> get queuedMessages => _queue.toList();
-
-  Future<void> enqueue(String message, {DateTime? scheduledAt}) async {
+  /// Queues a text message. Like [enqueueFile], the returned future
+  /// completes when it has been sent and fails with its error.
+  Future<void> enqueue(String message, {DateTime? scheduledAt}) {
     final msg = QueuedMessage(message, scheduledAt);
-    msg.done.ignore(); // text errors are logged by the queue, as before
     _add(msg);
+    return msg.done;
   }
 
   /// Queues a binary file transfer. The returned future completes when the

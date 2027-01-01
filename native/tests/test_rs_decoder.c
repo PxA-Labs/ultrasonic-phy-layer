@@ -194,7 +194,6 @@ static void test_all_zeros_and_ones(void) {
 
 int main(void) {
     printf("Starting Reed-Solomon Decoder Unit Tests...\n");
-    rs_init_generator();
 
     test_no_errors();
     test_single_error();

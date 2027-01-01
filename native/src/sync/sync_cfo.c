@@ -11,19 +11,21 @@
 
 int sync_real_to_analytic(const float* real, size_t len,
                           float* analytic_real, float* analytic_imag) {
-    if (!real || !analytic_real || !analytic_imag || len == 0 || len > (size_t)INT_MAX)
+    if (!real || !analytic_real || !analytic_imag || len == 0 || len > (size_t)INT_MAX / 2)
         return -1;
-    int N = (int)len;
+    int L = (int)len;
+    // Zero-pad to a length with only small prime factors: kissfft is
+    // O(N * p) for a large prime factor p (4.8 s at N = 33331 vs 1 ms at 32768).
+    int N = kiss_fft_next_fast_size(L);
     int rc = -1;
-    kiss_fft_cpx* fft_in = (kiss_fft_cpx*)malloc(len * sizeof(kiss_fft_cpx));
-    kiss_fft_cpx* fft_out = (kiss_fft_cpx*)malloc(len * sizeof(kiss_fft_cpx));
+    kiss_fft_cpx* fft_in = (kiss_fft_cpx*)calloc((size_t)N, sizeof(kiss_fft_cpx));
+    kiss_fft_cpx* fft_out = (kiss_fft_cpx*)malloc((size_t)N * sizeof(kiss_fft_cpx));
     kiss_fft_cfg fwd = kiss_fft_alloc(N, 0, NULL, NULL);
     kiss_fft_cfg inv = kiss_fft_alloc(N, 1, NULL, NULL);
     if (!fft_in || !fft_out || !fwd || !inv) goto done;
 
-    for (int i = 0; i < N; i++) {
+    for (int i = 0; i < L; i++) {
         fft_in[i].r = real[i];
-        fft_in[i].i = 0.0f;
     }
     kiss_fft(fwd, fft_in, fft_out);
     // Analytic spectrum Z[k] = X[k] (DC, and Nyquist for even N), 2 X[k] for
@@ -44,7 +46,7 @@ int sync_real_to_analytic(const float* real, size_t len,
         }
     }
     kiss_fft(inv, fft_out, fft_in);
-    for (int i = 0; i < N; i++) {
+    for (int i = 0; i < L; i++) {
         analytic_real[i] = fft_in[i].r / (float)N;
         analytic_imag[i] = fft_in[i].i / (float)N;
     }

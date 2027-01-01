@@ -134,6 +134,20 @@ void main() {
       expect(b.state.metrics.totalBytesTransferred, greaterThan(0));
     }, timeout: const Timeout(Duration(minutes: 3)));
 
+    test('ARQ text send listens for ACKs and is delivered', () async {
+      await connect(arq: true);
+      expect(a.state.isListening, isFalse);
+
+      await a.state.sendPresetMessage('hello over arq');
+
+      // Without listening A never hears B's ACK and resends until it fails.
+      expect(a.state.isListening, isTrue);
+      bool delivered() =>
+          b.state.messages.any((m) => m.contains('hello over arq'));
+      await waitUntil(delivered);
+      expect(delivered(), isTrue);
+    });
+
     test('a failing file store is reported, not swallowed', () async {
       await connect(arq: false, bSink: MemoryFileSink(failWith: 'disk full'));
       final data = Uint8List.fromList(List.generate(40, (i) => i));
