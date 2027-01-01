@@ -83,7 +83,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="AppState.new" class="callable">
-          <span class="name"><a href="../state_app_state/AppState/AppState.html">AppState</a></span><span class="signature">({<span class="parameter" id="param-audio"><span class="type-annotation"><a href="../services_audio_service/AudioService-class.html">AudioService</a>?</span> <span class="parameter-name">audio</span>, </span><span class="parameter" id="param-store"><span class="type-annotation"><a href="../state_settings_store/SettingsStore-class.html">SettingsStore</a>?</span> <span class="parameter-name">store</span>, </span><span class="parameter" id="param-fileSink"><span class="type-annotation"><a href="../services_received_file_store/ReceivedFileSink-class.html">ReceivedFileSink</a>?</span> <span class="parameter-name">fileSink</span></span>})</span>
+          <span class="name"><a href="../state_app_state/AppState/AppState.html">AppState</a></span><span class="signature">({<span class="parameter" id="param-audio"><span class="type-annotation"><a href="../services_audio_service/AudioService-class.html">AudioService</a>?</span> <span class="parameter-name">audio</span>, </span><span class="parameter" id="param-store"><span class="type-annotation"><a href="../state_settings_store/SettingsStore-class.html">SettingsStore</a>?</span> <span class="parameter-name">store</span>, </span><span class="parameter" id="param-fileSink"><span class="type-annotation"><a href="../services_received_file_store/ReceivedFileSink-class.html">ReceivedFileSink</a>?</span> <span class="parameter-name">fileSink</span>, </span><span class="parameter" id="param-nativeProbe"><span class="type-annotation"><a href="../native_native_status/NativeStatus-class.html">NativeStatus</a></span> <span class="parameter-name">nativeProbe</span>()?</span>})</span>
         </dt>
         <dd>
           
@@ -490,6 +490,18 @@ symbol duration 2^SF / B and SF bits per chirp (computed, not a knob).
 <dd>
   
   <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="nativeStatus" class="property">
+  <span class="name"><a href="../state_app_state/AppState/nativeStatus.html">nativeStatus</a></span>
+  <span class="signature">&#8594; <a href="../native_native_status/NativeStatus-class.html">NativeStatus</a></span>
+  
+
+</dt>
+<dd>
+  Whether the DSP library loaded (probed once, on first use).
+  <div class="features"><span class="feature">late</span><span class="feature">final</span></div>
 
 </dd>
 

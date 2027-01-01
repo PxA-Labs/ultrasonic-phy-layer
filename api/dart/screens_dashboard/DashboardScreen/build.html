@@ -116,20 +116,7 @@ Widget build(BuildContext context) {
       actions: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Row(
-            children: [
-              Container(
-                width: 10,
-                height: 10,
-                decoration: const BoxDecoration(
-                  color: Colors.green, &#47;&#47; Native library is loaded
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Text(&#39;Native Loaded&#39;, style: TextStyle(fontSize: 12)),
-            ],
-          ),
+          child: NativeStatusBadge(status: state.nativeStatus),
         ),
       ],
     ),

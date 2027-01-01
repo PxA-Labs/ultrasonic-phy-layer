@@ -110,8 +110,8 @@ and</li>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
   final theme = Theme.of(context);
-  return Semantics(
-    container: true,
+  return BandActivitySemantics(
+    activity: activity,
     label: &#39;Spectrum analyzer: signal level by frequency&#39;,
     child: RepaintBoundary(
       child: CustomPaint(

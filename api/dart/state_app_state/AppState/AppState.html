@@ -57,6 +57,7 @@
       <span class="name ">AppState</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-audio"><span class="type-annotation"><a href="../../services_audio_service/AudioService-class.html">AudioService</a>?</span> <span class="parameter-name">audio</span>, </span></li>
 <li><span class="parameter" id="param-store"><span class="type-annotation"><a href="../../state_settings_store/SettingsStore-class.html">SettingsStore</a>?</span> <span class="parameter-name">store</span>, </span></li>
 <li><span class="parameter" id="param-fileSink"><span class="type-annotation"><a href="../../services_received_file_store/ReceivedFileSink-class.html">ReceivedFileSink</a>?</span> <span class="parameter-name">fileSink</span>, </span></li>
+<li><span class="parameter" id="param-nativeProbe"><span class="type-annotation"><a href="../../native_native_status/NativeStatus-class.html">NativeStatus</a></span> <span class="parameter-name">nativeProbe</span>()?, </span></li>
 </ol>})
     </section>
     
@@ -69,7 +70,9 @@
   AudioService? audio,
   SettingsStore? store,
   ReceivedFileSink? fileSink,
+  NativeStatus Function()? nativeProbe,
 })  : _store = store,
+      _nativeProbe = nativeProbe ?? NativeStatus.probe,
       _fileSink = fileSink ?? DirectoryFileSink() {
   _configMap = {};
   _syncConfigMap();
