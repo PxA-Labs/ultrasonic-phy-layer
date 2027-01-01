@@ -182,14 +182,16 @@ the RX engine can scale it with the current frame airtime.
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="add" class="callable">
-  <span class="name"><a href="../engine_fragmentation/PayloadReassembler/add.html">add</a></span><span class="signature">(<wbr><span class="parameter" id="add-param-f"><span class="type-annotation"><a href="../engine_link_frame/LinkFrame-class.html">LinkFrame</a></span> <span class="parameter-name">f</span>, </span><span class="parameter" id="add-param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span></span>)
+  <span class="name"><a href="../engine_fragmentation/PayloadReassembler/add.html">add</a></span><span class="signature">(<wbr><span class="parameter" id="add-param-f"><span class="type-annotation"><a href="../engine_link_frame/LinkFrame-class.html">LinkFrame</a></span> <span class="parameter-name">f</span>, </span><span class="parameter" id="add-param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span>, {</span><span class="parameter" id="add-param-startedAt"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">startedAt</span></span>})
     <span class="returntype parameter">&#8594; <a href="../engine_fragmentation/FragmentResult-class.html">FragmentResult</a></span>
   </span>
   
 
 </dt>
 <dd>
-  
+  Adds one fragment received at <code>now</code>. <code>startedAt</code> is when that
+fragment's frame began (decode time minus airtime); it dates a new
+session, so transfer times include the first frame. Defaults to <code>now</code>.
   
 
 </dd>

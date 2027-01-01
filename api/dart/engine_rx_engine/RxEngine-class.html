@@ -61,7 +61,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="RxEngine.new" class="callable">
-          <span class="name"><a href="../engine_rx_engine/RxEngine/RxEngine.html">RxEngine</a></span><span class="signature">({<span class="parameter" id="param-native"><span class="type-annotation"><a href="../native_soundwave_native/SoundwaveNative-class.html">SoundwaveNative</a>?</span> <span class="parameter-name">native</span>, </span><span class="parameter" id="param-audio"><span>required</span> <span class="type-annotation"><a href="../services_audio_service/AudioService-class.html">AudioService</a></span> <span class="parameter-name">audio</span>, </span><span class="parameter" id="param-configMap"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">configMap</span>, </span><span class="parameter" id="param-useIsolates"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">useIsolates</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-nodeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">nodeId</span></span>})</span>
+          <span class="name"><a href="../engine_rx_engine/RxEngine/RxEngine.html">RxEngine</a></span><span class="signature">({<span class="parameter" id="param-native"><span class="type-annotation"><a href="../native_soundwave_native/SoundwaveNative-class.html">SoundwaveNative</a>?</span> <span class="parameter-name">native</span>, </span><span class="parameter" id="param-audio"><span>required</span> <span class="type-annotation"><a href="../services_audio_service/AudioService-class.html">AudioService</a></span> <span class="parameter-name">audio</span>, </span><span class="parameter" id="param-configMap"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">configMap</span>, </span><span class="parameter" id="param-useIsolates"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">useIsolates</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-nodeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">nodeId</span>, </span><span class="parameter" id="param-clock"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">clock</span>()?</span>})</span>
         </dt>
         <dd>
           
@@ -328,6 +328,20 @@ the local ARQ settings) at the current frame airtime.
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
+        <dt id="frameAirtime" class="callable">
+  <span class="name"><a href="../engine_rx_engine/RxEngine/frameAirtime.html">frameAirtime</a></span><span class="signature">(<wbr><span class="parameter" id="frameAirtime-param-payloadBytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">payloadBytes</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Airtime of the PHY frame that carried a <code>payloadBytes</code>-byte payload at
+the current settings (the frame is decoded only once it has ended).
+  
+
+</dd>
+
         <dt id="handleLinkPayload" class="callable">
   <span class="name"><a href="../engine_rx_engine/RxEngine/handleLinkPayload.html">handleLinkPayload</a></span><span class="signature">(<wbr><span class="parameter" id="handleLinkPayload-param-payload"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span> <span class="parameter-name">payload</span>, {</span><span class="parameter" id="handleLinkPayload-param-snr"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">snr</span> = <span class="default-value">0.0</span>, </span><span class="parameter" id="handleLinkPayload-param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">now</span></span>})
     <span class="returntype parameter">&#8594; void</span>

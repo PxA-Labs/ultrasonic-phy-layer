@@ -91,6 +91,7 @@ void dispose() {
     s.cancel();
   }
   _txEngine.cancelTransfer();
+  _transferNotices.close();
   _captureTap?.cancel();
   _finishRecordingQuietly();
   _rxEngine.stopListening();

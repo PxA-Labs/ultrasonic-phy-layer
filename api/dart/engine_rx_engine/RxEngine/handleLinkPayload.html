@@ -78,9 +78,11 @@
     debugPrint(&#39;RX: malformed link frame (${payload.length} bytes)&#39;);
     return;
   }
-  final t = now ?? DateTime.now();
+  final t = now ?? _now();
   _link.reassembler.timeout = reassemblyTimeout;
-  final out = _link.handle(f, t, arqEnabled: _arqEnabled);
+  final out = _link.handle(f, t,
+      arqEnabled: _arqEnabled,
+      frameStart: t.subtract(frameAirtime(payload.length)));
   if (out.control != null) _controlInController.add(out.control!);
   if (out.reply != null) _controlOutController.add(out.reply!);
   if (out.progress != null) _transfersController.add(out.progress!);
@@ -101,6 +103,7 @@
         src: f.src,
         snr: snr,
         timestamp: t,
+        transferTime: t.difference(out.startedAt ?? t),
       ));
     }
   }

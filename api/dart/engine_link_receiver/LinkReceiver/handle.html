@@ -58,6 +58,7 @@
 <span class="name ">handle</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="handle-param-f"><span class="type-annotation"><a href="../../engine_link_frame/LinkFrame-class.html">LinkFrame</a></span> <span class="parameter-name">f</span>, </span></li>
 <li><span class="parameter" id="handle-param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span>, {</span></li>
 <li><span class="parameter" id="handle-param-arqEnabled"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">arqEnabled</span>, </span></li>
+<li><span class="parameter" id="handle-param-frameStart"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">frameStart</span>, </span></li>
 </ol>})
 
       
@@ -66,20 +67,22 @@
     
 <section class="desc markdown">
   <p>Handles one decoded link frame. <code>arqEnabled</code> is the local setting: when
-off this node never transmits (pure listener / one-way broadcast).</p>
+off this node never transmits (pure listener / one-way broadcast).
+<code>frameStart</code> is when <code>f</code>'s frame began, used to time transfers.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">LinkRxOutcome handle(LinkFrame f, DateTime now, {required bool arqEnabled}) {
+  <pre class="language-dart"><code class="language-dart">LinkRxOutcome handle(LinkFrame f, DateTime now,
+    {required bool arqEnabled, DateTime? frameStart}) {
   if (f.src == nodeId) return LinkRxOutcome.none; &#47;&#47; our own echo
   if (f.isControl) {
     return f.dst == nodeId ? LinkRxOutcome(control: f) : LinkRxOutcome.none;
   }
 
-  final r = reassembler.add(f, now);
+  final r = reassembler.add(f, now, startedAt: frameStart);
   final ack =
       arqEnabled &amp;&amp; f.ackRequested &amp;&amp; r.status != FragmentStatus.rejected
           ? _debounced(
@@ -94,6 +97,7 @@ off this node never transmits (pure listener / one-way broadcast).</p>
   };
   return LinkRxOutcome(
     message: r.message,
+    startedAt: r.startedAt,
     reply: ack,
     progress: r.status == FragmentStatus.duplicate &amp;&amp; r.received == r.count
         ? null &#47;&#47; already delivered; nothing new to report

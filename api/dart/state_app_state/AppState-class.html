@@ -421,6 +421,18 @@ symbol duration 2^SF / B and SF bits per chirp (computed, not a knob).
 
 </dd>
 
+        <dt id="lastTransferNotice" class="property">
+  <span class="name"><a href="../state_app_state/AppState/lastTransferNotice.html">lastTransferNotice</a></span>
+  <span class="signature">&#8594; <a href="../engine_transfer_notice/TransferNotice-class.html">TransferNotice</a>?</span>
+  
+
+</dt>
+<dd>
+  
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="messageRecords" class="property">
   <span class="name"><a href="../state_app_state/AppState/messageRecords.html">messageRecords</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../export_message_exporter/MessageRecord-class.html">MessageRecord</a></span>&gt;</span></span>
@@ -681,6 +693,18 @@ symbol duration 2^SF / B and SF bits per chirp (computed, not a knob).
 </dt>
 <dd>
   Error of the last failed outgoing file transfer, if any.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="transferNotices" class="property">
+  <span class="name"><a href="../state_app_state/AppState/transferNotices.html">transferNotices</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Stream-class.html">Stream</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../engine_transfer_notice/TransferNotice-class.html">TransferNotice</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  One event per finished file transfer, sent or received (#89).
   <div class="features"><span class="feature">no setter</span></div>
 
 </dd>

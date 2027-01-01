@@ -146,7 +146,7 @@ ACKed again, because it means the previous ACK was lost.
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="handle" class="callable">
-  <span class="name"><a href="../engine_link_receiver/LinkReceiver/handle.html">handle</a></span><span class="signature">(<wbr><span class="parameter" id="handle-param-f"><span class="type-annotation"><a href="../engine_link_frame/LinkFrame-class.html">LinkFrame</a></span> <span class="parameter-name">f</span>, </span><span class="parameter" id="handle-param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span>, {</span><span class="parameter" id="handle-param-arqEnabled"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">arqEnabled</span></span>})
+  <span class="name"><a href="../engine_link_receiver/LinkReceiver/handle.html">handle</a></span><span class="signature">(<wbr><span class="parameter" id="handle-param-f"><span class="type-annotation"><a href="../engine_link_frame/LinkFrame-class.html">LinkFrame</a></span> <span class="parameter-name">f</span>, </span><span class="parameter" id="handle-param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span>, {</span><span class="parameter" id="handle-param-arqEnabled"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">arqEnabled</span>, </span><span class="parameter" id="handle-param-frameStart"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">frameStart</span></span>})
     <span class="returntype parameter">&#8594; <a href="../engine_link_receiver/LinkRxOutcome-class.html">LinkRxOutcome</a></span>
   </span>
   
@@ -155,6 +155,7 @@ ACKed again, because it means the previous ACK was lost.
 <dd>
   Handles one decoded link frame. <code>arqEnabled</code> is the local setting: when
 off this node never transmits (pure listener / one-way broadcast).
+<code>frameStart</code> is when <code>f</code>'s frame began, used to time transfers.
   
 
 </dd>

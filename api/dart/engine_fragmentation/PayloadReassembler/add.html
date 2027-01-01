@@ -55,20 +55,26 @@
     <section class="multi-line-signature">
       
 <span class="returntype"><a href="../../engine_fragmentation/FragmentResult-class.html">FragmentResult</a></span>
-<span class="name ">add</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="add-param-f"><span class="type-annotation"><a href="../../engine_link_frame/LinkFrame-class.html">LinkFrame</a></span> <span class="parameter-name">f</span>, </span></li>
-<li><span class="parameter" id="add-param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span></span></li>
-</ol>)
+<span class="name ">add</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="add-param-f"><span class="type-annotation"><a href="../../engine_link_frame/LinkFrame-class.html">LinkFrame</a></span> <span class="parameter-name">f</span>, </span></li>
+<li><span class="parameter" id="add-param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span>, {</span></li>
+<li><span class="parameter" id="add-param-startedAt"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">startedAt</span>, </span></li>
+</ol>})
 
       
 
     </section>
     
+<section class="desc markdown">
+  <p>Adds one fragment received at <code>now</code>. <code>startedAt</code> is when that
+fragment's frame began (decode time minus airtime); it dates a new
+session, so transfer times include the first frame. Defaults to <code>now</code>.</p>
+</section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">FragmentResult add(LinkFrame f, DateTime now) {
+  <pre class="language-dart"><code class="language-dart">FragmentResult add(LinkFrame f, DateTime now, {DateTime? startedAt}) {
   if (f.type != LinkFrameType.data) {
     return const FragmentResult(FragmentStatus.rejected, 0, 0,
         error: &#39;not a DATA frame&#39;);
@@ -91,7 +97,8 @@
           .reduce((a, b) =&gt; a.lastUpdate.isBefore(b.lastUpdate) ? a : b);
       _fail(oldest, &#39;evicted: too many concurrent transfers&#39;);
     }
-    s = ReassemblySession._(f.src, f.msgId, f.count, f.ackRequested, now);
+    s = ReassemblySession._(
+        f.src, f.msgId, f.count, f.ackRequested, now, startedAt ?? now);
     _sessions[key] = s;
   }
   s.lastUpdate = now;
@@ -122,7 +129,7 @@
       _completed.remove(_completed.keys.first);
     }
     return FragmentResult(FragmentStatus.completed, s.count, s.count,
-        message: message);
+        message: message, startedAt: s.startedAt);
   } on FormatException catch (e) {
     _failures.add(ReassemblyFailure(
         s.src, s.msgId, s.received, s.count, &#39;corrupt: ${e.message}&#39;));

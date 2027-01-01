@@ -59,6 +59,7 @@
 </ol>), </span></li>
 <li><span class="parameter" id="param-responseAllowance"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">responseAllowance</span>()?, </span></li>
 <li><span class="parameter" id="param-random"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-math/Random-class.html">Random</a>?</span> <span class="parameter-name">random</span>, </span></li>
+<li><span class="parameter" id="param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span>()?, </span></li>
 </ol>})
     </section>
     
@@ -72,7 +73,9 @@
   required this.transmit,
   Duration Function()? responseAllowance,
   math.Random? random,
+  DateTime Function()? now,
 })  : responseAllowance = responseAllowance ?? (() =&gt; Duration.zero),
+      _now = now ?? DateTime.now,
       _random = random ?? math.Random(),
       _nextMsgId = (random ?? math.Random()).nextInt(0x10000);</code></pre>
 </section>

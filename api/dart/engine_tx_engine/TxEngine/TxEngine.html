@@ -60,6 +60,7 @@
 <li><span class="parameter" id="param-useIsolates"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">useIsolates</span> = <span class="default-value">true</span>, </span></li>
 <li><span class="parameter" id="param-nodeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">nodeId</span>, </span></li>
 <li><span class="parameter" id="param-random"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-math/Random-class.html">Random</a>?</span> <span class="parameter-name">random</span>, </span></li>
+<li><span class="parameter" id="param-clock"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">clock</span>()?, </span></li>
 </ol>})
     </section>
     
@@ -75,6 +76,7 @@
   bool useIsolates = true,
   int? nodeId,
   math.Random? random,
+  DateTime Function()? clock,
 })  : _native = native,
       _audio = audio,
       _configMap = configMap,
@@ -85,6 +87,7 @@
     transmit: transmitPayload,
     responseAllowance: _responseAllowance,
     random: random,
+    now: clock,
   );
 }</code></pre>
 </section>
