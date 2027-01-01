@@ -54,16 +54,6 @@ void sync_zc_generate(int root, int length, float* zc_real, float* zc_imag) {
     }
 }
 
-void sync_zc_correlate(const float* y_real, const float* y_imag, size_t len,
-                       const float* zc_real, const float* zc_imag, size_t zc_len,
-                       float* R) {
-    for (size_t m = 0; m <= len - zc_len; m++) {
-        double sum_real = 0.0, sum_imag = 0.0;
-        simd_complex_dot_product(y_real + m, y_imag + m, zc_real, zc_imag, zc_len, &sum_real, &sum_imag);
-        R[m] = (float)(sum_real * sum_real + sum_imag * sum_imag);
-    }
-}
-
 int sync_detect_frame(const float* samples, size_t len,
                       const sync_config_t* cfg,
                       size_t* frame_start, float* detected_snr) {
@@ -132,25 +122,40 @@ int sync_detect_frame(const float* samples, size_t len,
             free(M); free(ar); free(ai);
             return 0;
         }
+        // Sliding sums: O(len) instead of O(len * N_period) (N = cp = 4096
+        // made this ~1.4e9 multiply-adds per 2 s buffer). Re-summed exactly
+        // every N_period steps so rounding drift stays bounded.
+        #define SC_PR(i) ((double)ar[i] * ar[(i) + N_period] + (double)ai[i] * ai[(i) + N_period])
+        #define SC_PI(i) ((double)ar[i] * ai[(i) + N_period] - (double)ai[i] * ar[(i) + N_period])
+        #define SC_E(i)  ((double)ar[i] * ar[i] + (double)ai[i] * ai[i])
         double max_energy = 0.0;
+        double P_real = 0.0, P_imag = 0.0, R1 = 0.0, R2 = 0.0;
         for (size_t d = 0; d <= max_d; d++) {
-            double P_real = 0.0, P_imag = 0.0, R1 = 0.0, R2 = 0.0;
-            for (size_t n = 0; n < N_period; n++) {
-                double yr1 = ar[d + n];
-                double yi1 = ai[d + n];
-                double yr2 = ar[d + n + N_period];
-                double yi2 = ai[d + n + N_period];
-                
-                P_real += yr1 * yr2 + yi1 * yi2;
-                P_imag += yr1 * yi2 - yi1 * yr2;
-                R1 += yr1 * yr1 + yi1 * yi1;
-                R2 += yr2 * yr2 + yi2 * yi2;
+            if (d % N_period == 0) {
+                P_real = P_imag = R1 = R2 = 0.0;
+                for (size_t n = 0; n < N_period; n++) {
+                    P_real += SC_PR(d + n);
+                    P_imag += SC_PI(d + n);
+                    R1 += SC_E(d + n);
+                    R2 += SC_E(d + n + N_period);
+                }
+            } else {
+                size_t a = d - 1, b = d - 1 + N_period;
+                P_real += SC_PR(b) - SC_PR(a);
+                P_imag += SC_PI(b) - SC_PI(a);
+                R1 += SC_E(b) - SC_E(a);
+                R2 += SC_E(b + N_period) - SC_E(b);
+                if (R1 < 0.0) R1 = 0.0;
+                if (R2 < 0.0) R2 = 0.0;
             }
             M[d] = (float)((P_real * P_real + P_imag * P_imag) / (R1 * R2 + 1e-20));
             double energy = sqrt(R1 * R2);
             E[d] = (float)energy;
             if (energy > max_energy) max_energy = energy;
         }
+        #undef SC_PR
+        #undef SC_PI
+        #undef SC_E
         const double SYNC_ENERGY_GATE = 0.25;
         for (size_t d = 0; d <= max_d; d++) {
             if ((double)E[d] < SYNC_ENERGY_GATE * max_energy) M[d] = 0.0f;

@@ -21,9 +21,6 @@ uint8_t gf_poly_eval(const uint8_t* poly, size_t len, uint8_t x);
 // Compute generator polynomial for RS(n, k)
 void    rs_compute_generator_poly(size_t n, size_t k, uint8_t* g);
 
-// Initialize generator polynomial (called once).
-void    rs_init_generator(void);
-
 // Encode: produce n-k parity bytes from k data bytes.
 // parity[0..n-k-1] is filled. n=255, k=223 (or shortened).
 void    rs_encode(const uint8_t* data, size_t k, uint8_t* parity, size_t n);

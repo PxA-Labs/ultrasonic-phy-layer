@@ -12,12 +12,15 @@ import 'dart:typed_data';
 import 'package:ffi/ffi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soundwave/engine/frame_codec.dart';
+import 'package:soundwave/engine/tx_engine.dart';
 import 'package:soundwave/export/offline_decoder.dart';
 import 'package:soundwave/export/signal_importer.dart';
 import 'package:soundwave/export/wav_format.dart';
 import 'package:soundwave/export/wav_recorder.dart';
 import 'package:soundwave/native/bindings.dart';
 import 'package:soundwave/native/soundwave_native.dart';
+
+import '../engine/mock_native.dart';
 
 Map<String, dynamic> config({required int modulation}) => {
       'sample_rate': 44100,
@@ -145,6 +148,26 @@ void main() {
       expect(cfg['sample_rate'], 44100);
     }, timeout: const Timeout(Duration(minutes: 2)));
 
+    test('OFDM: a recorded link-layer file transfer is decoded', () async {
+      final cfg = config(modulation: 1);
+      final audio = _RecordingAudio();
+      final tx = TxEngine(
+          native: native,
+          audio: audio,
+          configMap: cfg,
+          useIsolates: false,
+          nodeId: 7);
+      final data = Uint8List.fromList(List.generate(100, (i) => i * 7 % 256));
+      await tx.sendBinary(data, fileName: 'rec.bin');
+
+      final got = await OfflineDecoder.decode(
+          Float64List.fromList(audio.played), cfg, 44100,
+          native: native);
+      final file = got.single.file;
+      expect(file?.fileName, 'rec.bin');
+      expect(file?.data, data);
+    }, timeout: const Timeout(Duration(minutes: 2)));
+
     test('noise-only file decodes nothing', () async {
       final cfg = config(modulation: 1);
       final rnd = Random(1);
@@ -157,4 +180,14 @@ void main() {
       expect(await decodeFile(path, cfg), isEmpty);
     }, timeout: const Timeout(Duration(minutes: 2)));
   }, skip: skip);
+}
+
+/// Playback device that keeps everything played, for building a recording.
+class _RecordingAudio extends MockAudioService {
+  final List<double> played = [];
+
+  @override
+  Future<void> enqueueForPlayback(Float64List samples) async {
+    played.addAll(samples);
+  }
 }

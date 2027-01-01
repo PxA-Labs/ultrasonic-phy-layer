@@ -15,7 +15,6 @@ int main(void) {
     printf("PASS: CRC-32 123456789 -> 0x%08X\n", crc);
 
     // RS init and encode test
-    rs_init_generator();
     uint8_t data[223];
     uint8_t parity[32];
     memset(data, 0x42, sizeof(data));
