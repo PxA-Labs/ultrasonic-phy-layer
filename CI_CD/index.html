@@ -1170,18 +1170,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#desktop-packages" class="md-nav__link">
+  <a href="#packages" class="md-nav__link">
     <span class="md-ellipsis">
-      Desktop packages
+      Packages
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#signing-all-optional-gated-on-secret-presence" class="md-nav__link">
+  <a href="#signing-gated-on-secret-presence" class="md-nav__link">
     <span class="md-ellipsis">
-      Signing (all optional; gated on secret presence)
+      Signing (gated on secret presence)
     </span>
   </a>
   
@@ -1454,6 +1454,8 @@
       
         
       
+        
+      
     
     
     
@@ -1582,6 +1584,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../store/ANDROID_RELEASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Android release signing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1681,18 +1706,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#desktop-packages" class="md-nav__link">
+  <a href="#packages" class="md-nav__link">
     <span class="md-ellipsis">
-      Desktop packages
+      Packages
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#signing-all-optional-gated-on-secret-presence" class="md-nav__link">
+  <a href="#signing-gated-on-secret-presence" class="md-nav__link">
     <span class="md-ellipsis">
-      Signing (all optional; gated on secret presence)
+      Signing (gated on secret presence)
     </span>
   </a>
   
@@ -2070,7 +2095,7 @@
 </tbody>
 </table>
 <p>The <code>native/</code> project is built as an <code>ExternalProject</code> (not <code>add_subdirectory</code>) because its object-library target is also named <code>soundwave</code>, which clashes with the runner executable. Both <code>build.yml</code> and <code>release.yml</code> assert after the build that the library is present in the bundle, exports <code>sw_*</code> symbols and can be loaded (<code>ctypes.CDLL</code>), and that the macOS runner has the <code>@executable_path/../Frameworks</code> rpath and <code>NSMicrophoneUsageDescription</code>.</p>
-<h4 id="desktop-packages">Desktop packages<a class="headerlink" href="#desktop-packages" title="Permanent link">&para;</a></h4>
+<h4 id="packages">Packages<a class="headerlink" href="#packages" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -2100,6 +2125,12 @@
 <td><code>soundwave_app/linux/packaging/package.sh</code> (<code>tar</code>, <code>dpkg-deb</code> installing to <code>/opt/soundwave</code> + <code>/usr/bin/soundwave</code>, <code>appimagetool</code> 1.9.1)</td>
 </tr>
 <tr>
+<td>Android</td>
+<td><code>ubuntu-latest</code></td>
+<td><code>soundwave-&lt;ver&gt;-android-{arm64-v8a,armeabi-v7a,x86_64}.apk</code>, <code>soundwave-&lt;ver&gt;-android.aab</code></td>
+<td><code>.github/scripts/android_signing.sh</code> (<code>configure</code> / <code>verify</code> / <code>cleanup</code>; self-tested by the <code>release-scripts</code> CI job)</td>
+</tr>
+<tr>
 <td>All</td>
 <td><code>ubuntu-latest</code> (<code>checksums</code> job)</td>
 <td><code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> (when GPG key set)</td>
@@ -2110,7 +2141,7 @@
 <p><strong>Flutter version:</strong> macOS jobs pin Flutter <code>3.50.0</code>; Flutter 3.47.8/3.47.9 <code>gen_snapshot</code> aborts with <code>Class with illegal cid</code> (<code>_Rect</code> in <code>widgets/_window_macos.dart</code>) when building the app with the microphone permission gate (#87). Other jobs stay on <code>3.47.x</code> until <code>android/</code> moves to AGP ≥ 9.1.1 (required by Flutter 3.50); then all jobs should use one pinned version.</p>
 <p><code>build.yml</code> produces the same desktop packages unsigned (macOS ad-hoc signed) on every <code>main</code> push / app PR, so packaging regressions surface before a tag.</p>
 <p>macOS microphone access: <code>Info.plist</code> has <code>NSMicrophoneUsageDescription</code>; <code>Release.entitlements</code> (applied when signing) has <code>com.apple.security.app-sandbox</code> and <code>com.apple.security.device.audio-input</code>. The packaging script fails if the signed app lacks the audio-input entitlement.</p>
-<h4 id="signing-all-optional-gated-on-secret-presence">Signing (all optional; gated on secret presence)<a class="headerlink" href="#signing-all-optional-gated-on-secret-presence" title="Permanent link">&para;</a></h4>
+<h4 id="signing-gated-on-secret-presence">Signing (gated on secret presence)<a class="headerlink" href="#signing-gated-on-secret-presence" title="Permanent link">&para;</a></h4>
 <p><code>secrets</code> cannot be used in step-level <code>if:</code>, so each job exposes a presence flag in job-level <code>env</code> (e.g. <code>HAS_WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE_BASE64 != '' }}</code>) and signing steps test that flag. Without secrets the pipeline still succeeds with unsigned packages.</p>
 <table>
 <thead>
@@ -2121,6 +2152,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Android</td>
+<td><code>android_signing.sh configure</code> writes <code>key.properties</code> from the <code>ANDROID_KEYSTORE_*</code> secrets (after checking they open the key); per-ABI APKs + AAB are release-signed; <code>verify</code> runs <code>apksigner</code>, <code>jarsigner</code>, a same-certificate check across all artifacts and <code>bundletool validate</code>. See <a href="../store/ANDROID_RELEASE/">Android release</a>.</td>
+<td>Dry runs: debug-signed (verified, but not uploadable). <strong>Publishing runs fail</strong> rather than ship debug-signed builds.</td>
+</tr>
 <tr>
 <td>Windows</td>
 <td><code>signtool</code> (SHA-256, DigiCert RFC 3161 timestamp) signs <code>soundwave.exe</code>, <code>soundwave.dll</code> and the MSIX. MSIX <code>Publisher</code> comes from repository variable <code>MSIX_PUBLISHER</code> and must equal the certificate subject.</td>
@@ -2146,7 +2182,7 @@
 </ul>
 <hr />
 <h2 id="4-required-secrets">4. Required Secrets<a class="headerlink" href="#4-required-secrets" title="Permanent link">&para;</a></h2>
-<p>All signing/publishing secrets are optional: when one is missing the corresponding step is skipped with a <code>::notice::</code> and unsigned packages are produced. Add them under <em>Settings → Secrets and variables → Actions</em>.</p>
+<p>All signing/publishing secrets are optional for builds and dry runs: when one is missing the corresponding step is skipped with a <code>::notice::</code> and unsigned packages are produced. The exception is a <strong>publishing</strong> release run, which requires the <code>ANDROID_KEYSTORE_*</code> secrets (Play rejects debug-signed bundles, and per-runner debug keys break in-place updates). Add them under <em>Settings → Secrets and variables → Actions</em>.</p>
 <table>
 <thead>
 <tr>
@@ -2246,6 +2282,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>ANDROID_SIGNING_CERT_SHA256</code></td>
+<td>Optional pin of the Android upload certificate (SHA-256, any case, colons optional). Publishing fails if the signed artifacts use a different certificate.</td>
+</tr>
 <tr>
 <td><code>MSIX_PUBLISHER</code></td>
 <td>MSIX <code>Identity/@Publisher</code>; must exactly equal the Windows certificate subject (e.g. <code>CN=PxA Labs, O=PxA Labs, C=IN</code>). Defaults to <code>CN=PxA Labs</code>.</td>
@@ -2620,6 +2660,12 @@
 <td>2026-11-14</td>
 <td>PxA Labs</td>
 <td>Desktop packaging, native-library bundling, signing, dry-run releases, checksums (#95, #35)</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>2026-11-14</td>
+<td>PxA Labs</td>
+<td>Release-signed Android assets in <code>release.yml</code>, shared signing helper with bundletool validation and certificate pinning, manual Play upload guide (#94, #35)</td>
 </tr>
 </tbody>
 </table>

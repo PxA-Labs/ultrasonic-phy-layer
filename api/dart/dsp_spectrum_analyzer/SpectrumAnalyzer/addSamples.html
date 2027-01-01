@@ -85,6 +85,7 @@ oldest first (at most <a href="../../dsp_spectrum_analyzer/SpectrumAnalyzer/maxF
     }
   }
   var skip = math.max(0, due - maxFramesPerPush);
+  _skipped += skip;
 
   final out = &lt;Float64List&gt;[];
   for (var i = 0; i &lt; samples.length; i++) {

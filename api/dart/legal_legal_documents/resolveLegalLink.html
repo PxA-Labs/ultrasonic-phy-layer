@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the resolveLegalLink function from the legal_documents library, for the Dart programming language.">
+  <title>resolveLegalLink function - legal_documents library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">soundwave</a></li>
+    <li><a href="../legal_legal_documents/">legal&#47;legal_documents.dart</a></li>
+    <li class="self-crumb">resolveLegalLink function</li>
+  </ol>
+  <div class="self-name">resolveLegalLink</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="legal_legal_documents&#47;legal_legal_documents-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">resolveLegalLink</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="../legal_legal_documents/LegalLinkTarget-class.html">LegalLinkTarget</a>?</span>
+<span class="name ">resolveLegalLink</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="resolveLegalLink-param-target"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">target</span>, </span></li>
+<li><span class="parameter" id="resolveLegalLink-param-from"><span class="type-annotation"><a href="../legal_legal_documents/LegalDocument.html">LegalDocument</a></span> <span class="parameter-name">from</span></span></li>
+</ol>)
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Resolves <code>target</code> as written in <code>from</code>'s Markdown.</p>
+<ul>
+<li>Links to another bundled document open it in the app.</li>
+<li>Absolute http(s) URLs are returned as-is.</li>
+<li>Other relative links (e.g. <code>../testing/PLAN.md#section</code>) are resolved
+the way MkDocs publishes them (<code>use_directory_urls</code>): <code>X.md</code> -&gt; <code>X/</code>.</li>
+<li>Anything else (mailto:, javascript:, ...) yields null and is shown as
+plain text.</li>
+</ul>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">LegalLinkTarget? resolveLegalLink(String target, LegalDocument from) {
+  final t = target.trim();
+  if (t.isEmpty) return null;
+  final uri = Uri.tryParse(t);
+  if (uri == null) return null;
+
+  if (uri.hasScheme) {
+    if (uri.scheme == &#39;https&#39; || uri.scheme == &#39;http&#39;) {
+      return ExternalLegalLink(uri.toString());
+    }
+    return null;
+  }
+
+  final path = uri.path;
+  if (path.isNotEmpty) {
+    final name = path.split(&#39;&#47;&#39;).last;
+    final doc = LegalDocument.byFileName(name);
+    &#47;&#47; Only same-folder links open in-app; another folder&#39;s file with the
+    &#47;&#47; same name is a different page.
+    if (doc != null &amp;&amp; !path.contains(&#39;&#47;&#39;)) return InAppLegalLink(doc);
+  }
+
+  final fromPage = Uri.parse(legalSiteBase).resolve(&#39;legal&#47;${from.fileName}&#39;);
+  var resolved = fromPage.resolve(path.isEmpty ? from.fileName : path);
+  if (resolved.path.endsWith(&#39;.md&#39;)) {
+    &#47;&#47; Trailing empty segment = trailing slash (&quot;X.md&quot; -&gt; &quot;X&#47;&quot;).
+    final segments = [...resolved.pathSegments];
+    final stem = segments.removeLast().replaceFirst(RegExp(r&#39;\.md$&#39;), &#39;&#39;);
+    if (stem != &#39;index&#39;) segments.add(stem);
+    segments.add(&#39;&#39;);
+    resolved = resolved.replace(pathSegments: segments);
+  }
+  if (uri.hasFragment) resolved = resolved.replace(fragment: uri.fragment);
+  return ExternalLegalLink(resolved.toString());
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">soundwave</a></li>
+    <li><a href="../legal_legal_documents/">legal_documents</a></li>
+    <li class="self-crumb">resolveLegalLink function</li>
+</ol>
+
+    <h5>legal_documents library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    soundwave
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

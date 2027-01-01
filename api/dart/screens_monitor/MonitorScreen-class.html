@@ -85,7 +85,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="MonitorScreen.new" class="callable">
-          <span class="name"><a href="../screens_monitor/MonitorScreen/MonitorScreen.html">MonitorScreen</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../screens_monitor/MonitorScreen/MonitorScreen.html">MonitorScreen</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-pipelineFactory"><span class="type-annotation"><a href="../dsp_spectrum_pipeline/SpectrumPipeline-class.html">SpectrumPipeline</a></span> <span class="parameter-name">pipelineFactory</span>(<span class="parameter" id="param-config"><span class="type-annotation"><a href="../dsp_spectrum_pipeline/SpectrumConfig-class.html">SpectrumConfig</a></span> <span class="parameter-name">config</span></span>)?</span>})</span>
         </dt>
         <dd>
           
@@ -95,7 +95,7 @@
   </section>
     
   <section
-      class="summary offset-anchor inherited"
+      class="summary offset-anchor"
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
@@ -120,6 +120,20 @@
 <dd class="inherited">
   Controls how one widget replaces another widget in the tree.
   <div class="features"><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="pipelineFactory" class="property">
+  <span class="name"><a href="../screens_monitor/MonitorScreen/pipelineFactory.html">pipelineFactory</a></span>
+  <span class="signature">&#8594; <a href="../dsp_spectrum_pipeline/SpectrumPipeline-class.html">SpectrumPipeline</a> Function<span class="signature">(<span class="parameter" id="param-config"><span class="type-annotation"><a href="../dsp_spectrum_pipeline/SpectrumConfig-class.html">SpectrumConfig</a></span> <span class="parameter-name">config</span></span>)</span>?</span>
+  
+
+</dt>
+<dd>
+  Creates the spectrum pipeline; defaults to <a href="../dsp_spectrum_pipeline/SpectrumPipeline/preferred.html">SpectrumPipeline.preferred</a>
+(a worker isolate, so FFTs never run on the UI thread). Tests inject
+<a href="../dsp_spectrum_pipeline/InlineSpectrumPipeline/InlineSpectrumPipeline.html">InlineSpectrumPipeline.new</a> for synchronous results.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 

@@ -55,6 +55,8 @@
     <section class="multi-line-signature">
       const
       <span class="name ">MonitorScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
+<li><span class="parameter" id="param-pipelineFactory"><span class="type-annotation"><a href="../../dsp_spectrum_pipeline/SpectrumPipeline-class.html">SpectrumPipeline</a></span> <span class="parameter-name">pipelineFactory</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-config"><span class="type-annotation"><a href="../../dsp_spectrum_pipeline/SpectrumConfig-class.html">SpectrumConfig</a></span> <span class="parameter-name">config</span></span></li>
+</ol>)?, </span></li>
 </ol>})
     </section>
     
@@ -63,7 +65,7 @@
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">const MonitorScreen({super.key});</code></pre>
+  <pre class="language-dart"><code class="language-dart">const MonitorScreen({super.key, this.pipelineFactory});</code></pre>
 </section>
 
 
