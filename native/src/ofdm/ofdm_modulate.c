@@ -195,32 +195,6 @@ void ofdm_scramble(uint8_t* bits, size_t nbits) {
     }
 }
 
-void ofdm_map_constellation(const ofdm_config_t* cfg, const uint8_t* bits,
-                            size_t bit_len, kiss_fft_cpx* X) {
-    if (!cfg || !bits || !X) return;
-    ofdm_layout_t lay;
-    if (ofdm_layout_from_config(cfg, &lay) != SW_OK) return;
-    int N = cfg->num_subcarriers > 0 ? cfg->num_subcarriers : 256;
-    int* data_indices = (int*)calloc((size_t)lay.num_data, sizeof(int));
-    if (!data_indices) return;
-    ofdm_allocate_subcarriers(&lay, data_indices, NULL);
-
-    memset(X, 0, (size_t)N * sizeof(kiss_fft_cpx));
-    for (int i = 0; i < lay.num_data; i++) {
-        int idx = data_indices[i];
-        if (cfg->modulation == 0) {
-            int bit = ((size_t)i < bit_len) ? get_bit(bits, (size_t)i) : 0;
-            bpsk_map(bit, &X[idx]);
-        } else {
-            size_t b = 2 * (size_t)i;
-            int bit1 = (b < bit_len) ? get_bit(bits, b) : 0;
-            int bit2 = (b + 1 < bit_len) ? get_bit(bits, b + 1) : 0;
-            qpsk_map((uint8_t)((bit1 << 1) | bit2), &X[idx]);
-        }
-    }
-    free(data_indices);
-}
-
 void ofdm_insert_pilots(const ofdm_config_t* cfg, kiss_fft_cpx* X) {
     if (!cfg || !X) return;
     ofdm_layout_t lay;

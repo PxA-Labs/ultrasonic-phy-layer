@@ -177,7 +177,12 @@ class TxEngine {
   }
 
   /// Aborts the fragmented transfer in progress.
-  void cancelTransfer() => _arq.cancel();
+  /// Also stops playback: a queued frame would otherwise play on for up to
+  /// ~15 s and could still be received and ACKed.
+  void cancelTransfer() {
+    _arq.cancel();
+    _audio.stopPlayback();
+  }
 
   /// Frames, modulates and plays one PHY payload; returns its airtime.
   /// Playback is asynchronous: this returns once the audio is queued.

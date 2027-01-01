@@ -303,10 +303,6 @@ target_include_directories(miniaudio INTERFACE vendor/miniaudio)
 
 # DSP Core library
 add_library(soundwave STATIC
-    src/encoder.c
-    src/modulator.c
-    src/synchronizer.c
-    src/demodulator.c
     src/audio_io.c
 )
 target_include_directories(soundwave PUBLIC include)

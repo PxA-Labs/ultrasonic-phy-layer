@@ -230,7 +230,6 @@ static void test_golden_vector(void) {
 }
 
 int main(void) {
-    rs_init_generator();
 
     test_gf_arithmetic();
     test_generator_polynomial();

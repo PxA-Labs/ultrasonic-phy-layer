@@ -121,10 +121,6 @@ target_include_directories(miniaudio INTERFACE vendor/miniaudio)
 
 # Source files for libsoundwave
 set(SW_SOURCES
-    src/encoder.c
-    src/modulator.c
-    src/synchronizer.c
-    src/demodulator.c
     src/api/soundwave_api.c
     src/api/ffi_helpers.c
     src/audio/audio_io.c
