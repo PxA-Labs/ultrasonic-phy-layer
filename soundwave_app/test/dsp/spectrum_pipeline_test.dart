@@ -75,6 +75,18 @@ void main() {
     expect(peakBin(got.last), 441); // 19 kHz
   });
 
+  test('a reset before the worker is ready does not blank the output',
+      () async {
+    final iso = IsolateSpectrumPipeline(config);
+    iso.reset(); // the worker's port has not arrived yet
+    final frames = collect(iso, 1);
+    for (var c = 0; c < 4; c++) {
+      iso.add(tone(19000, 2048, offset: c * 2048));
+    }
+    expect(peakBin((await frames).last), 441);
+    await iso.dispose();
+  });
+
   test('a busy worker sheds load: bounded backlog, newest audio kept',
       () async {
     final iso = IsolateSpectrumPipeline(config);

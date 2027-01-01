@@ -212,6 +212,8 @@ class IsolateSpectrumPipeline implements SpectrumPipeline {
     if (_disposed) return;
     if (message is SendPort) {
       _toWorker = message;
+      // A reset() before the worker was ready never reached it.
+      if (_generation != 0) message.send(_Reset(_generation));
       _pump();
       return;
     }
