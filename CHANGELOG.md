@@ -93,6 +93,9 @@ All notable changes to this project will be documented in this file.
 - **ci:** Pin macOS build to Flutter 3.50.0 to avoid 3.47 gen_snapshot crash
 - **tx:** Deliver the first frame; size frames to the config; drop RX settle workaround
 - **audio:** Create RecordAudioService plugins lazily; derive link test fragment counts from the frame budget
+- **release:** Ship release-signed, verified Android assets from release.yml (#94)
+- **release:** Parse apksigner signer lines across build-tools formats (#94)
+- **release:** Accept apksigner's 'V2 Signer:' certificate lines (#94)
 - **audio:** Stop the playback ring from dropping or overwriting frames
 - **cli:** Stop trusting WAV header sizes and handle RIFF pad bytes
 - **arq:** Listen for ACKs when sending text with ARQ on
@@ -105,6 +108,8 @@ All notable changes to this project will be documented in this file.
 - **rx:** Handle stop and failure during a pending capture start
 - **tx:** Report failed text sends instead of swallowing them
 - **audio:** Open one native capture when starts overlap
+- **ci:** Verify only release APKs, not the debug APK beside them
+- **monitor:** Replay a reset the worker missed while starting
 
 ### Build
 
@@ -224,6 +229,9 @@ All notable changes to this project will be documented in this file.
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
 
 ### Features
 
@@ -268,6 +276,8 @@ All notable changes to this project will be documented in this file.
 - **app:** Request RECORD_AUDIO at runtime and load libsoundwave.so on Android
 - **android:** Build libsoundwave.so with the NDK and use AAudio/OpenSL ES
 - **app:** Request RECORD_AUDIO at runtime and load libsoundwave.so on Android
+- **legal:** Read the privacy policy and terms offline in the app (#97)
+- **monitor:** Run spectrum analysis on a worker isolate, verify chirp streaks (#91)
 
 ### Maintenance
 
@@ -282,6 +292,7 @@ All notable changes to this project will be documented in this file.
 
 - **sync:** FFT overlap-save correlation for CSS sync; replay fuzz regressions in CTest (#28)
 - **sync:** Slide the Schmidl-Cox sums instead of re-summing each offset
+- **rx:** Keep received samples in a float32 FIFO
 
 ### Refactoring
 

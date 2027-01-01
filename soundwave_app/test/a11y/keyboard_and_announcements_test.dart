@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:soundwave/main.dart';
+import 'package:soundwave/dsp/spectrum_pipeline.dart';
 import 'package:soundwave/native/native_status.dart';
 import 'package:soundwave/screens/dashboard.dart';
 import 'package:soundwave/screens/monitor.dart';
@@ -146,7 +147,9 @@ void main() {
       final state = AppState(audio: audio);
       await tester.pumpWidget(ChangeNotifierProvider.value(
         value: state,
-        child: const MaterialApp(home: MonitorScreen()),
+        child: const MaterialApp(
+          home: MonitorScreen(pipelineFactory: InlineSpectrumPipeline.new),
+        ),
       ));
       await tester.pump();
       expect(find.text('No ultrasonic signal'), findsOneWidget);

@@ -15,6 +15,7 @@ import 'screens/settings.dart';
 import 'services/mic_permission.dart';
 import 'theme/soundwave_theme.dart';
 import 'widgets/mic_permission_gate.dart';
+import 'widgets/transfer_notice_listener.dart';
 
 void main() {
   runApp(const SoundwaveApp());
@@ -175,18 +176,20 @@ class _MainShellState extends State<MainShell> {
         child: FocusTraversalGroup(
           policy: OrderedTraversalPolicy(),
           child: Scaffold(
-            body: IndexedStack(
-              index: _currentIndex,
-              children: [
-                for (var i = 0; i < _screens.length; i++)
-                  ExcludeFocus(
-                    excluding: i != _currentIndex,
-                    child: FocusTraversalOrder(
-                      order: const NumericFocusOrder(1),
-                      child: FocusTraversalGroup(child: _screens[i]),
+            body: TransferNoticeListener(
+              child: IndexedStack(
+                index: _currentIndex,
+                children: [
+                  for (var i = 0; i < _screens.length; i++)
+                    ExcludeFocus(
+                      excluding: i != _currentIndex,
+                      child: FocusTraversalOrder(
+                        order: const NumericFocusOrder(1),
+                        child: FocusTraversalGroup(child: _screens[i]),
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
             bottomNavigationBar: FocusTraversalOrder(
               order: const NumericFocusOrder(2),
