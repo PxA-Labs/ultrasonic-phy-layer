@@ -12,7 +12,6 @@ int main(void) {
     size_t n = 255;
     for (int i = 0; i < (int)sizeof(data); i++) data[i] = (uint8_t)(i & 0xFF);
 
-    rs_init_generator();
 
     for (int trial = 0; trial < 3; trial++) {
         if (!first) printf(",\n"); first = 0;

@@ -151,6 +151,9 @@ class NativeAudioService implements AudioService {
 
     // AAudio/OpenSL ES capture needs RECORD_AUDIO granted at runtime.
     await MicPermission.ensureGranted();
+    // A concurrent start may have opened the device during the wait; a
+    // second audioCaptureStart would leak a running capture stream.
+    if (_isCapturing) return;
 
     _captureHandle = _native.audioCaptureStart(_nativeConfig);
     _isCapturing = true;
@@ -159,17 +162,16 @@ class NativeAudioService implements AudioService {
     _captureTimer = Timer.periodic(const Duration(milliseconds: 10), (timer) {
       if (!_isCapturing || _captureHandle == null) return;
       try {
-        // Read 10ms of samples at 44100Hz (~441 float samples)
-        final samples = _native.audioCaptureRead(
-          _captureHandle!,
-          441,
-        );
-        if (samples.isNotEmpty) {
-          final doubleSamples = Float64List(samples.length);
-          for (int i = 0; i < samples.length; i++) {
-            doubleSamples[i] = samples[i].toDouble();
+        // Drain everything captured: timer ticks arrive late, so a fixed
+        // 10 ms read falls behind until the 1 s native ring drops audio.
+        // 16 chunks > the 1 s ring, so one tick always empties it.
+        const chunk = 4096;
+        for (var i = 0; i < 16; i++) {
+          final samples = _native.audioCaptureRead(_captureHandle!, chunk);
+          if (samples.isNotEmpty) {
+            _audioStreamController.add(Float64List.fromList(samples));
           }
-          _audioStreamController.add(doubleSamples);
+          if (samples.length < chunk) break;
         }
       } catch (e) {
         print('Native capture read error: $e');

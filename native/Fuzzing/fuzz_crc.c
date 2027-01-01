@@ -10,7 +10,6 @@
 
 int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
     uint32_t a = crc32_compute(data, size);
-    crc32_init_table();
     uint32_t b = crc32_compute_fast(data, size);
     uint32_t c = 0;
     FZ_CHECK(sw_crc32(data, size, &c) == SW_OK);

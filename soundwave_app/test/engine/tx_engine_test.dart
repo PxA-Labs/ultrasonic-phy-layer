@@ -52,6 +52,13 @@ void main() {
       expect(emitted.first.bytesSent, equals(5));
       await sub.cancel();
     });
+
+    test('cancelTransfer silences the frame already playing', () async {
+      await txEngine.sendMessage('hello');
+      expect(mockAudio.isPlaying, true);
+      txEngine.cancelTransfer();
+      expect(mockAudio.isPlaying, false);
+    });
   });
 
   group('frame size follows the modem config', () {

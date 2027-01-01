@@ -370,7 +370,9 @@ SW_API int sw_audio_playback_start(sw_config_t cfg, void** handle) {
     sw_audio_playback_handle_t* h = (sw_audio_playback_handle_t*)calloc(1, sizeof(sw_audio_playback_handle_t));
     if (!h) return SW_ERR_MEMORY;
 
-    h->rb = ring_buffer_create((size_t)cfg.sample_rate);
+    // Holds a whole frame: the app writes each frame in one call, up to
+    // SoundwaveNative.maxFrameSamples (1 << 22, 8 MB of int16).
+    h->rb = ring_buffer_create((size_t)1 << 22);
     if (!h->rb) {
         free(h);
         return SW_ERR_MEMORY;

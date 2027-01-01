@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <assert.h>
 #include <math.h>
+#include <time.h>
 
 int main(void) {
     float fs = 44100.0f;
@@ -25,6 +26,27 @@ int main(void) {
     printf("PASS: CFO correction applied\n");
 
     free(y); free(corrected);
+
+    // Prime length: must stay fast (kissfft is O(N*p) for a prime factor p,
+    // seconds here before zero-padding) and keep Re{z} == x.
+    {
+        size_t P = 33331;
+        float* x = (float*)malloc(P * sizeof(float));
+        float* zr = (float*)malloc(P * sizeof(float));
+        float* zi = (float*)malloc(P * sizeof(float));
+        for (size_t n = 0; n < P; n++) x[n] = sinf(0.37f * (float)n);
+        clock_t t0 = clock();
+        int rc = sync_real_to_analytic(x, P, zr, zi);
+        double sec = (double)(clock() - t0) / CLOCKS_PER_SEC;
+        float maxerr = 0.0f;
+        for (size_t n = 0; n < P; n++) maxerr = fmaxf(maxerr, fabsf(zr[n] - x[n]));
+        printf("analytic(prime %zu): %.3f s, max |Re z - x| = %g\n", P, sec, maxerr);
+        if (rc != 0 || sec > 1.0 || maxerr > 1e-3f) {
+            printf("FAIL: prime-length analytic signal\n");
+            return 1;
+        }
+        free(x); free(zr); free(zi);
+    }
     printf("All CFO tests passed.\n");
     return 0;
 }
