@@ -109,6 +109,7 @@ All notable changes to this project will be documented in this file.
 - **tx:** Report failed text sends instead of swallowing them
 - **audio:** Open one native capture when starts overlap
 - **ci:** Verify only release APKs, not the debug APK beside them
+- **monitor:** Replay a reset the worker missed while starting
 
 ### Build
 
@@ -230,6 +231,7 @@ All notable changes to this project will be documented in this file.
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
 
 ### Features
 
@@ -275,6 +277,7 @@ All notable changes to this project will be documented in this file.
 - **android:** Build libsoundwave.so with the NDK and use AAudio/OpenSL ES
 - **app:** Request RECORD_AUDIO at runtime and load libsoundwave.so on Android
 - **legal:** Read the privacy policy and terms offline in the app (#97)
+- **monitor:** Run spectrum analysis on a worker isolate, verify chirp streaks (#91)
 
 ### Maintenance
 
