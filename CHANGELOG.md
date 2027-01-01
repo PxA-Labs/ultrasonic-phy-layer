@@ -93,6 +93,18 @@ All notable changes to this project will be documented in this file.
 - **ci:** Pin macOS build to Flutter 3.50.0 to avoid 3.47 gen_snapshot crash
 - **tx:** Deliver the first frame; size frames to the config; drop RX settle workaround
 - **audio:** Create RecordAudioService plugins lazily; derive link test fragment counts from the frame budget
+- **audio:** Stop the playback ring from dropping or overwriting frames
+- **cli:** Stop trusting WAV header sizes and handle RIFF pad bytes
+- **arq:** Listen for ACKs when sending text with ARQ on
+- **sync:** Zero-pad the analytic-signal FFT to a fast length
+- **tx:** Stop playback when a transfer is cancelled
+- **cli:** Grow the modulate buffer when the frame needs more samples
+- **fec:** Make the CRC and GF(256) tables precomputed constants
+- **audio:** Drain the whole native capture backlog on each poll
+- **export:** Decode file transfers in imported recordings
+- **rx:** Handle stop and failure during a pending capture start
+- **tx:** Report failed text sends instead of swallowing them
+- **audio:** Open one native capture when starts overlap
 
 ### Build
 
@@ -200,6 +212,18 @@ All notable changes to this project will be documented in this file.
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
 - Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
+- Update CHANGELOG.md [skip ci]
 
 ### Features
 
@@ -257,6 +281,11 @@ All notable changes to this project will be documented in this file.
 ### Performance
 
 - **sync:** FFT overlap-save correlation for CSS sync; replay fuzz regressions in CTest (#28)
+- **sync:** Slide the Schmidl-Cox sums instead of re-summing each offset
+
+### Refactoring
+
+- Delete code nothing calls
 
 ### Styling
 
@@ -273,6 +302,8 @@ All notable changes to this project will be documented in this file.
 - Format rx_stream_start_test
 - Format tx_engine_test
 - Format link_engines_test
+- Dart format
+- Dart format
 
 ### Testing
 
@@ -319,6 +350,8 @@ All notable changes to this project will be documented in this file.
 - **api:** CSS-only geometry check uses a band the OFDM plan accepts
 - Reference spectrum/EVM checks to the TX frame gain; fix test ordering
 - Reproduce first-frame playback drop and first-frame RX failures
+- **audio:** Avoid the Windows 'small' macro in the ring buffer test
+- **native:** Keep assert() active in Release test builds
 
 ### Merge
 

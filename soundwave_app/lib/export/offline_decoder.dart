@@ -27,8 +27,9 @@ class OfflineDecoder {
 
   /// Runs [samples] through an [RxEngine] configured with [config] (its
   /// `sample_rate` replaced by [sampleRate]) and returns every message that
-  /// decodes. Silence is appended so frames ending at the very end of the
-  /// file still get their final decode attempt.
+  /// decodes, including link-layer files (see [DecodedMessage.file]).
+  /// Silence is appended so frames ending at the very end of the file still
+  /// get their final decode attempt.
   static Future<List<DecodedMessage>> decode(
     Float64List samples,
     Map<String, dynamic> config,
@@ -47,6 +48,14 @@ class OfflineDecoder {
     );
     final got = <DecodedMessage>[];
     final sub = rx.messages.listen(got.add);
+    // Link-layer files arrive on their own stream; returned as items too.
+    final fileSub = rx.files.listen((f) => got.add(DecodedMessage(
+          text: 'File "${f.fileName}" (${f.data.length} B)',
+          snr: f.snr,
+          timestamp: f.timestamp,
+          rawBytes: f.data,
+          file: f,
+        )));
     try {
       rx.startListening();
       await feed.listening;
@@ -73,6 +82,7 @@ class OfflineDecoder {
     } finally {
       rx.stopListening();
       await sub.cancel();
+      await fileSub.cancel();
       await feed.close();
     }
     return got;

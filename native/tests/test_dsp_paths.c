@@ -356,7 +356,6 @@ static void test_ffi_alloc_helpers(void) {
 }
 
 int main(void) {
-    rs_init_generator();
     test_rs_decoder_stages();
     test_rs_failure_leaves_input_unchanged();
     test_rs_shortened_and_arguments();

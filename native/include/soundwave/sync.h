@@ -27,10 +27,6 @@ void sync_matched_filter(const float* y, size_t y_len,
 // Returns 0 on success, -1 on bad arguments or allocation failure.
 int  sync_xcorr_fft(const float* y, size_t y_len,
                     const float* s, size_t s_len, float* R);
-// power[m] = R[m]^2 for m < count (count <= y_len - s_len + 1).
-int  sync_xcorr_power_fft(const float* y, size_t y_len,
-                          const float* s, size_t s_len,
-                          float* power, size_t count);
 // Peak detection with noise-normalized threshold.
 int  sync_detect_preamble(const float* R, size_t R_len,
                           float threshold, float noise_var,
@@ -42,11 +38,6 @@ float sync_estimate_noise(const float* samples, size_t len);
 // Zadoff-Chu sequence generation: CAZAC with const amplitude, zero autocorrelation.
 void sync_zc_generate(int root, int length,
                       float* zc_real, float* zc_imag);
-
-// ZC cross-correlation in complex domain.
-void sync_zc_correlate(const float* y_real, const float* y_imag, size_t len,
-                       const float* zc_real, const float* zc_imag, size_t zc_len,
-                       float* R);
 
 // Top-level frame detection (dispatches to CSS or OFDM method).
 int  sync_detect_frame(const float* samples, size_t len,

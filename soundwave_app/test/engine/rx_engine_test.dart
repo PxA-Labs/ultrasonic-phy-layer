@@ -1,5 +1,6 @@
 // Unit tests for RxEngine (mock native layer; see test/native/ for real DSP).
 
+import 'dart:async';
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soundwave/engine/frame_geometry.dart';
@@ -171,5 +172,74 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 10));
       await sub.cancel();
     });
+
+    test('stop during a slow capture start leaves capture off', () async {
+      final audio = _SlowStartAudio();
+      final rx = RxEngine(
+          native: mockNative,
+          audio: audio,
+          configMap: config,
+          useIsolates: false);
+      rx.startListening();
+      rx.stopListening();
+      audio.gate.complete();
+      await settle();
+      expect(audio.isCapturing, isFalse);
+      expect(audio.listenerCount, 0);
+    });
+
+    test('stop + restart during a slow start subscribes once', () async {
+      final audio = _SlowStartAudio();
+      final rx = RxEngine(
+          native: mockNative,
+          audio: audio,
+          configMap: config,
+          useIsolates: false);
+      rx.startListening();
+      rx.stopListening();
+      rx.startListening();
+      audio.gate.complete();
+      await settle();
+      expect(audio.isCapturing, isTrue);
+      expect(audio.listenerCount, 1);
+      rx.stopListening();
+    });
+
+    test('a failed capture start stops listening and reports it', () async {
+      final audio = _FailingStartAudio();
+      final rx = RxEngine(
+          native: mockNative,
+          audio: audio,
+          configMap: config,
+          useIsolates: false);
+      Object? error;
+      rx.startListening().listen((_) {}, onError: (Object e) => error = e);
+      await settle();
+      expect(rx.isListening, isFalse);
+      expect(error, isA<StateError>());
+    });
   });
+}
+
+/// Capture start that waits on [gate], like a pending permission prompt.
+class _SlowStartAudio extends MockAudioService {
+  final gate = Completer<void>();
+  int listenerCount = 0;
+
+  @override
+  Stream<Float64List> get audioStream => Stream.multi((c) {
+        listenerCount++;
+        c.onCancel = () => listenerCount--;
+      });
+
+  @override
+  Future<void> startCapture() async {
+    await gate.future;
+    await super.startCapture();
+  }
+}
+
+class _FailingStartAudio extends MockAudioService {
+  @override
+  Future<void> startCapture() async => throw StateError('mic denied');
 }

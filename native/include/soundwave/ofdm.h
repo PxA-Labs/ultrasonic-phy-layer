@@ -108,10 +108,6 @@ int ofdm_preamble_spectrum(const ofdm_layout_t* lay, int N, int cp, kiss_fft_cpx
 // the repetition-based (Schmidl-Cox) detector would take for a preamble.
 void ofdm_scramble(uint8_t* bits, size_t nbits);
 
-// Map bits to the data subcarriers of the configured band (BPSK/QPSK).
-void ofdm_map_constellation(const ofdm_config_t* cfg, const uint8_t* bits,
-                            size_t bit_len, kiss_fft_cpx* X);
-
 // Insert known pilot symbols at pilot subcarrier indices.
 void ofdm_insert_pilots(const ofdm_config_t* cfg, kiss_fft_cpx* X);
 
